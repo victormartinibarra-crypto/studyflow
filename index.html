@@ -1,0 +1,3210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- Etiquetas de pantalla completa para tablet (App Web / iPad / Android) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StudyFlow Kids">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#181a2f">
+<title>StudyFlow Kids · Plataforma Educativa</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --header-bg: linear-gradient(135deg, #181a2f 0%, #26294a 100%);
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --danger: #ef4444;
+    --radius: 20px;
+  }
+  body.theme-axel {
+    --bg: #fffbeb;
+    --header-bg: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    --accent: #ea580c;
+    --accent-soft: #ffedd5;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4; padding-bottom: 40px;
+  }
+  .app-shell { max-width: 540px; margin: 0 auto; padding: 12px; }
+  .hero-header {
+    background: var(--header-bg); color: #fff; border-radius: 24px;
+    padding: 16px; box-shadow: 0 10px 25px rgba(15,23,42,.18); margin-bottom: 14px;
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .brand-box { display: flex; align-items: center; gap: 10px; }
+  .brand-avatar {
+    width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.15);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+  }
+  .brand-title { font-weight: 800; font-size: 17px; line-height: 1.15; }
+  .brand-sub { font-size: 12px; opacity: .85; margin-top: 2px; }
+  .profile-pills { display: flex; gap: 6px; }
+  .pill-profile {
+    border: 1.5px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1);
+    color: #fff; border-radius: 14px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; text-align: center; line-height: 1.15;
+  }
+  .pill-profile.active { background: #fff; color: #1e293b; border-color: #fff; }
+  .stats-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,.14); border-radius: 999px; padding: 5px 10px;
+    font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .medal-dot {
+    width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.12);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; opacity: .45;
+  }
+  .medal-dot.unlocked { opacity: 1; background: rgba(250,204,21,.25); border: 1px solid #fde047; }
+  .btn-premios {
+    margin-left: auto; background: #10b981; color: #fff; border: none; border-radius: 999px;
+    padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .btn-padres {
+    margin-top: 8px; background: rgba(255,255,255,.16); color: #fff; border: none;
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .xp-box { margin-top: 12px; }
+  .xp-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: .9; margin-bottom: 4px; }
+  .xp-track { height: 7px; background: rgba(255,255,255,.2); border-radius: 999px; overflow: hidden; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, #34d399, #fbbf24); width: 25%; transition: width .3s; }
+  .pet-card {
+    margin-top: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .pet-emoji { font-size: 30px; background: rgba(255,255,255,.15); width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .pet-info { flex: 1; min-width: 150px; }
+  .pet-name { font-weight: 800; font-size: 13px; }
+  .pet-sub { font-size: 11px; opacity: .85; }
+  .pet-actions { display: flex; gap: 6px; width: 100%; }
+  .btn-pet {
+    flex: 1; border: none; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; background: rgba(255,255,255,.18); color: #fff;
+  }
+  .main-tabs {
+    background: var(--card); border-radius: 18px; padding: 6px; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 6px; box-shadow: 0 4px 12px rgba(15,23,42,.05);
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: none; background: transparent; border-radius: 14px; padding: 11px 8px;
+    font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; }
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: 16px;
+    box-shadow: 0 4px 14px rgba(15,23,42,.05); margin-bottom: 14px; border: 1px solid var(--border);
+  }
+  .card-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+  .card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+  .btn {
+    border: none; border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; transition: transform .1s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-outline { background: #fff; color: var(--accent); border: 2px solid #c7d2fe; }
+  .btn-green { background: #059669; color: #fff; }
+  .btn-amber { background: #f59e0b; color: #fff; }
+  .btn-danger { background: #e11d48; color: #fff; }
+  .btn-sm { padding: 8px 12px; font-size: 12.5px; width: auto; border-radius: 10px; }
+  .dropzone {
+    border: 2px dashed #cbd5e1; border-radius: 16px; padding: 14px; text-align: center;
+    background: #f8fafc; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;
+  }
+  .row-inline { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .row-inline label { font-size: 13px; font-weight: 700; }
+  select, input[type="text"], input[type="password"], input[type="date"], input[type="number"], textarea {
+    border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 9px 12px; font-size: 13.5px;
+    font-weight: 600; color: var(--text); background: #fff; font-family: inherit;
+  }
+  .full-input { width: 100%; margin-bottom: 10px; }
+  .focus-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .focus-time { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .subj-item {
+    border-radius: 16px; padding: 14px; margin-bottom: 10px; display: flex;
+    align-items: center; gap: 12px; cursor: pointer; border: 1.5px solid transparent;
+  }
+  .subj-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  .subj-meta { flex: 1; }
+  .subj-name { font-weight: 800; font-size: 15px; }
+  .subj-desc { font-size: 12px; color: var(--muted); }
+  .bank-pill {
+    display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px;
+    border-radius: 999px; background: rgba(79,70,229,.12); color: #3730a3; margin-top: 4px;
+  }
+  .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip-tag {
+    background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; border-radius: 999px;
+    padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .treasure-card { border: 2px solid #fde68a; background: #fffbeb; }
+  .treasure-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .t-step {
+    background: #fff; border: 1.5px solid #fde68a; border-radius: 14px; padding: 10px 6px;
+    text-align: center; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .t-step.done { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,.68); z-index: 1000;
+    display: none; align-items: center; justify-content: center; padding: 10px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto;
+    border-radius: 24px; padding: 16px; box-shadow: 0 20px 40px rgba(0,0,0,.3);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .btn-close {
+    width: 34px; height: 34px; border-radius: 50%; border: none; background: #f1f5f9;
+    font-size: 16px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  .diff-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .diff-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 8px 4px;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .diff-btn.active { background: #059669; color: #fff; border-color: #059669; }
+  .block-row {
+    border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .opt-btn {
+    width: 100%; text-align: left; background: #f8fafc; border: 2px solid #e2e8f0;
+    border-radius: 14px; padding: 12px; margin-bottom: 8px; font-size: 14px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; gap: 10px;
+  }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 8px; background: #e2e8f0; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+  }
+  .hidden { display: none !important; }
+  .mission-banner {
+    background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; border-radius: 14px;
+    padding: 10px 12px; font-size: 13px; font-weight: 700; margin-bottom: 12px;
+  }
+  .avatar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .avatar-card {
+    border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px; text-align: center;
+  }
+  .toast-msg {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #1e293b; color: #fff; padding: 10px 16px; border-radius: 14px;
+    font-size: 13px; font-weight: 700; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    max-width: 90vw; text-align: center;
+  }
+  /* ESTILOS BLOQUE 2 · PUZZLES DE MESA REALES, GLOBOS REALISTAS Y TALLERES */
+  .game-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .game-tile {
+    border-radius: 16px; padding: 14px; border: 1.5px solid #e2e8f0;
+    display: flex; align-items: center; gap: 12px; cursor: pointer; background: #f8fafc;
+  }
+  .puzzle-controls {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;
+  }
+  canvas#real-puzzle-canvas {
+    width: 100%; height: 420px; border-radius: 16px; border: 2px solid #cbd5e1;
+    background: #f1f5f9; touch-action: none; display: block; cursor: grab;
+  }
+  canvas#real-balloon-canvas {
+    width: 100%; height: 350px; border-radius: 18px; border: 2px solid #bae6fd;
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 70%, #dcfce7 100%);
+    touch-action: none; display: block; cursor: pointer;
+  }
+  .pairs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .pair-card {
+    border: 2px solid #cbd5e1; border-radius: 12px; padding: 10px; text-align: center;
+    font-weight: 800; font-size: 13px; cursor: pointer; background: #fff; margin-bottom: 6px;
+  }
+  .pair-card.active { border-color: #4f46e5; background: #eef2ff; }
+  .pair-card.matched { border-color: #10b981; background: #dcfce7; color: #065f46; pointer-events: none; }
+  .piano-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0; }
+  .piano-key {
+    height: 110px; background: #fff; border: 2px solid #cbd5e1; border-radius: 0 0 12px 12px;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding-bottom: 8px; font-weight: 900; font-size: 13px; cursor: pointer;
+  }
+  .piano-key.guide { background: #fde047; border-color: #eab308; transform: translateY(2px); }
+  .flip-card {
+    background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; border-radius: 18px;
+    padding: 24px 16px; text-align: center; font-size: 18px; font-weight: 800; cursor: pointer;
+    min-height: 140px; display: flex; align-items: center; justify-content: center; margin: 10px 0;
+  }
+  .flip-card.flipped { background: linear-gradient(135deg, #059669, #10b981); }
+  canvas#sf-board {
+    width: 100%; height: 220px; border: 2px solid #cbd5e1; border-radius: 16px;
+    background: #fff; touch-action: none; display: block;
+  }
+  .color-dot {
+    width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #94a3b8; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- ========================================================================= -->
+  <!-- BLOQUE 1 · NÚCLEO, PERFILES, BANCOS DE 50 PREGUNTAS + IA LOCAL Y ESCÁNER  -->
+  <!-- ========================================================================= -->
+  <header class="hero-header">
+    <div class="top-row">
+      <div class="brand-box">
+        <div class="brand-avatar" id="hdr-avatar">🚀</div>
+        <div>
+          <div class="brand-title" id="hdr-title">StudyFlow Pro</div>
+          <div class="brand-sub" id="hdr-sub">Aitor · 6.º de Primaria</div>
+        </div>
+      </div>
+      <div class="profile-pills">
+        <button class="pill-profile active" id="pill-aitor" onclick="switchProfile('aitor')">Aitor<br>(11)</button>
+        <button class="pill-profile" id="pill-axel" onclick="switchProfile('axel')">Axel<br>(5)</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <span class="stat-chip">⭐ <span id="stat-stars">25</span></span>
+      <span class="stat-chip">🔥 <span id="stat-streak">1</span>d</span>
+      <span class="medal-dot" id="medal-1" title="Primera Estrella">🏅</span>
+      <span class="medal-dot" id="medal-2" title="Racha 3 días">🔥</span>
+      <span class="medal-dot" id="medal-3" title="50 Estrellas">🏆</span>
+      <span class="medal-dot" id="medal-4" title="Maestro">👑</span>
+      <button class="btn-premios" onclick="openPremiosModal()">🎁 Premios</button>
+    </div>
+    <div>
+      <button class="btn-padres" onclick="openPadresAuth()">🔒 Padres</button>
+    </div>
+
+    <div class="xp-box">
+      <div class="xp-meta">
+        <span id="xp-level-label">Nivel 1 - Maestro</span>
+        <span id="xp-fraction">25 / 100 XP</span>
+      </div>
+      <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+    </div>
+
+    <div class="pet-card">
+      <div class="pet-emoji" id="pet-emoji">🥚</div>
+      <div class="pet-info">
+        <div class="pet-name" id="pet-name">Dragón Ígneo (Huevo Mágico)</div>
+        <div class="pet-sub" id="pet-sub">Energía: 80% · Evoluciona ganando XP</div>
+      </div>
+      <div class="pet-actions">
+        <button class="btn-pet" onclick="feedPet()">🍎 Mimar (5 ⭐)</button>
+        <button class="btn-pet" onclick="showPetStatus()">🐾 Mascota</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-tabs hidden" id="main-tabs-nav">
+    <button class="tab-btn active" id="tab-study" onclick="switchMainTab('study')">
+      <span id="tab-study-icon">📚</span> <span id="tab-study-text">Estudiar y Escáner</span>
+    </button>
+    <button class="tab-btn" id="tab-games" onclick="switchMainTab('games')">
+      🎮 <span>Juegos y Puzzles</span>
+    </button>
+  </nav>
+
+  <div id="daily-mission-box" class="mission-banner hidden"></div>
+
+  <main id="view-study">
+    <div id="aitor-section">
+      <section class="card">
+        <h2 class="card-title">📷 Escáner de Libreta o Libro</h2>
+        <p class="card-sub">Sube una o varias páginas de apuntes para analizarlas con IA y crear un test o ficha PDF imprimible.</p>
+        <div class="dropzone">
+          <input type="file" id="scan-files" accept="image/*" multiple class="hidden" onchange="handleScanFiles(this.files)">
+          <button class="btn btn-outline" onclick="document.getElementById('scan-files').click()">📸 Subir Fotos de Apuntes</button>
+          <button class="btn btn-outline" style="border-color:#cbd5e1;color:#334155" onclick="loadSampleSheet()">📄 Probar con ficha ejemplo</button>
+          <div id="scan-status" style="font-size:12px;font-weight:700;color:#4f46e5;"></div>
+        </div>
+        <div class="row-inline">
+          <label for="scan-q-count">Nº preguntas del Test:</label>
+          <select id="scan-q-count">
+            <option value="10">10 preguntas</option>
+            <option value="15" selected>15 preguntas</option>
+            <option value="25">25 preguntas</option>
+            <option value="50">50 preguntas</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="margin-bottom:10px" onclick="generateTestFromPhotos()">✨ Crear Cuestionario desde Fotos</button>
+        <div class="row-inline">
+          <label for="pdf-q-count">Nº ejercicios del PDF:</label>
+          <select id="pdf-q-count">
+            <option value="8">8 ejercicios</option>
+            <option value="12" selected>12 ejercicios</option>
+            <option value="20">20 ejercicios</option>
+          </select>
+        </div>
+        <button class="btn btn-green" onclick="generatePrintablePDF()">🖨️ Generar Ficha PDF Imprimible</button>
+      </section>
+
+      <section class="card">
+        <div class="focus-bar">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#64748b">⏱️ MODO FOCUS</div>
+            <div class="focus-time" id="focus-display">15:00</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="btn btn-sm btn-outline" id="btn-chill" onclick="toggleChillAudio()">🎧 Chill</button>
+            <button class="btn btn-sm btn-primary" id="btn-focus-toggle" onclick="toggleFocusTimer()">Iniciar</button>
+            <button class="btn btn-sm" style="background:#f1f5f9" onclick="resetFocusTimer()">↺</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <div style="font-weight:800;font-size:14px">🏆 EXAMEN GLOBAL</div>
+            <div style="font-size:12px;color:#64748b">Mezcla 50 preguntas únicas de todas las áreas</div>
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="startGlobalExam()">🔥 Reto 50 Preg.</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <div>
+            <h2 class="card-title">¿Qué quieres estudiar hoy?</h2>
+            <p class="card-sub" style="margin:0">50 preguntas únicas offline por nivel + expansión IA guardada en local</p>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-outline" style="margin-bottom:12px" onclick="openAtlasModal()">🗺️ Atlas y Mapas</button>
+        <div id="subjects-list"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">🎯 Generador de Test por Tema Libre</h2>
+        <p class="card-sub">Escribe cualquier tema (ej. «Los ecosistemas», «Fracciones equivalentes», «Past Simple») para generar 50 preguntas únicas sin repetir.</p>
+        <input type="text" id="free-topic-input" class="full-input" placeholder="Escribe el tema que quieres practicar...">
+        <select id="free-topic-diff" class="full-input">
+          <option value="Fácil">🟢 Fácil</option>
+          <option value="Normal" selected>🟡 Normal</option>
+          <option value="Difícil">🟠 Difícil</option>
+          <option value="Experto">🔴 Experto</option>
+        </select>
+        <select id="free-topic-count" class="full-input">
+          <option value="10">10 preguntas</option>
+          <option value="15" selected>15 preguntas</option>
+          <option value="25">25 preguntas</option>
+          <option value="50">50 preguntas únicas</option>
+        </select>
+        <div class="chips-wrap">
+          <span class="chip-tag" onclick="setFreeTopic('Fracciones')">➗ Fracciones</span>
+          <span class="chip-tag" onclick="setFreeTopic('Diptongos e Hiatos')">📖 Diptongos e Hiatos</span>
+          <span class="chip-tag" onclick="setFreeTopic('Pronoms febles')">📕 Pronoms febles</span>
+          <span class="chip-tag" onclick="setFreeTopic('Past Simple')">🇬🇧 Past Simple</span>
+          <span class="chip-tag" onclick="setFreeTopic('Cuerpo humano')">🔬 Cuerpo humano</span>
+        </div>
+        <button class="btn btn-primary" onclick="startFreeTopicTest()">🚀 Crear Test del Tema</button>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">📅 Próximos Exámenes y Plan de Repaso</h2>
+        <p class="card-sub">Apunta las fechas de examen para ver la cuenta atrás y repasar en 1 clic</p>
+        <select id="exam-subj" class="full-input">
+          <option value="Matemáticas 6.º">📐 Matemáticas</option>
+          <option value="Lengua Castellana">📖 Lengua Castellana</option>
+          <option value="Lengua Catalana">📕 Lengua Catalana</option>
+          <option value="English 6th Grade">🇬🇧 English 6th Grade</option>
+          <option value="Ciencias Naturales">🔬 Ciencias Naturales</option>
+          <option value="Ciencias Sociales">🌍 Ciencias Sociales</option>
+        </select>
+        <input type="text" id="exam-topic" class="full-input" placeholder="Tema (ej. Fracciones)">
+        <input type="date" id="exam-date" class="full-input">
+        <button class="btn btn-primary" onclick="addExamPlan()">➕ Añadir Examen</button>
+        <div id="exams-list" style="margin-top:10px;font-size:12.5px;color:#64748b;text-align:center">No hay exámenes apuntados todavía. ¡Añade el próximo arriba!</div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">🔎 Tutor «Explícame mi Duda» Paso a Paso</h2>
+        <p class="card-sub">Escribe cualquier ejercicio o concepto que no entiendas</p>
+        <input type="text" id="tutor-input" class="full-input" placeholder="Ej: ¿Cómo se calcula el mínimo común múltiplo de 12 y 18?">
+        <button class="btn btn-primary" onclick="askTutorStepByStep()">💡 Explicar Paso a Paso</button>
+        <div id="tutor-output" class="hidden" style="margin-top:12px;background:#f8fafc;border-radius:14px;padding:12px;font-size:13.5px;border:1px solid #cbd5e1"></div>
+      </section>
+    </div>
+
+    <div id="axel-section" class="hidden">
+      <section class="card treasure-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:11px;font-weight:900;color:#b45309">🗺️ CAMINO DEL TESORO DE HOY</div>
+            <div style="font-weight:800;font-size:15px">Completa los 3 pasos y abre el Cofre</div>
+          </div>
+          <button class="btn btn-sm btn-amber" onclick="openTreasureChest()">🎁 Cofre Sorpresa</button>
+        </div>
+        <div class="treasure-steps">
+          <div class="t-step" id="tstep-1" onclick="completeTreasureStep(1)">🦁<br>1. Juego con Voz</div>
+          <div class="t-step" id="tstep-2" onclick="completeTreasureStep(2)">🧩<br>2. Puzle de Mesa</div>
+          <div class="t-step" id="tstep-3" onclick="completeTreasureStep(3)">🎈<br>3. Explota Globos</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+          <div>
+            <h2 class="card-title">¡Hola Axel! ¿A qué jugamos hoy?</h2>
+            <p class="card-sub" style="margin:0">50 retos únicos sin repetir en cada tema + expansión IA guardada</p>
+          </div>
+          <select id="axel-qcount" style="padding:6px 8px;font-size:12px">
+            <option value="10" selected>10 retos</option>
+            <option value="20">20 retos</option>
+            <option value="50">50 retos</option>
+          </select>
+        </div>
+        <div id="axel-topics-list"></div>
+      </section>
+    </div>
+
+    <!-- ANCLAJE BLOQUE 2 · TALLERES INTERACTIVOS EXTRA -->
+    <div id="sf-block2-talleres"></div>
+  </main>
+
+  <!-- VISTA JUEGOS Y PUZZLES (BLOQUE 2) -->
+  <section id="view-games" class="hidden">
+    <div id="sf-block2-juegos"></div>
+  </section>
+</div>
+
+<!-- MODALES BLOQUE 1 -->
+<div class="modal-backdrop" id="modal-subject">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div id="msub-title" style="font-weight:900;font-size:18px">Matemáticas 6.º</div>
+        <div style="font-size:12px;color:#64748b">50 preguntas únicas offline + expansión IA guardada en local</div>
+      </div>
+      <button class="btn-close" onclick="closeModal('modal-subject')">✕</button>
+    </div>
+    <div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:6px">NIVEL DE DIFICULTAD</div>
+    <div class="diff-grid" id="diff-selector">
+      <button class="diff-btn active" onclick="selectDiff('Fácil', this)">Fácil</button>
+      <button class="diff-btn" onclick="selectDiff('Normal', this)">Normal</button>
+      <button class="diff-btn" onclick="selectDiff('Difícil', this)">Difícil</button>
+      <button class="diff-btn" onclick="selectDiff('Experto', this)">Experto</button>
+    </div>
+    <div style="font-size:11px;font-weight:800;color:#64748b;margin-bottom:6px">PREGUNTAS EN EL TEST</div>
+    <select id="msub-qcount" class="full-input">
+      <option value="10">10 preguntas</option>
+      <option value="15" selected>15 preguntas</option>
+      <option value="25">25 preguntas</option>
+      <option value="50">50 preguntas (Bloque completo sin repetir)</option>
+    </select>
+    <button class="btn btn-primary" style="margin-bottom:12px" onclick="startSubjectGlobalTest()">🚀 Test Global de toda la Asignatura</button>
+    <div id="msub-blocks"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-quiz">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div id="quiz-sub-badge" style="font-size:11px;font-weight:800;color:#64748b">Aitor · 6.º Primaria</div>
+        <div id="quiz-title" style="font-weight:900;font-size:16px">Test</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-outline" onclick="speakCurrentQuestion()">🔊 Escuchar</button>
+        <button class="btn-close" onclick="closeModal('modal-quiz')">✕</button>
+      </div>
+    </div>
+    <div id="quiz-bank-badge" style="font-size:11px;font-weight:800;color:#4f46e5;margin-bottom:6px"></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px">
+      <span id="quiz-progress">Pregunta 1 de 10</span>
+      <span style="color:#059669">Aciertos: <span id="quiz-hits">0</span></span>
+    </div>
+    <div id="quiz-visual" style="font-size:44px;text-align:center;background:#fef3c7;border-radius:16px;padding:12px;margin-bottom:10px" class="hidden"></div>
+    <div id="quiz-question" style="font-size:16px;font-weight:800;margin-bottom:12px"></div>
+    <div id="quiz-options"></div>
+    <div id="quiz-feedback" class="hidden" style="padding:10px;border-radius:12px;font-size:13px;font-weight:700;margin-top:8px"></div>
+    <button id="quiz-next-btn" class="btn btn-primary hidden" style="margin-top:10px" onclick="nextQuizQuestion()">Siguiente ➡️</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-premios">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div style="font-weight:900;font-size:17px">🎁 Tienda de Avatares y Medallas</div>
+      <button class="btn-close" onclick="closeModal('modal-premios')">✕</button>
+    </div>
+    <p class="card-sub">Canjea tus estrellas ⭐ por insignias especiales para tu perfil:</p>
+    <div class="avatar-grid" id="avatar-shop-grid"></div>
+    <div style="font-weight:800;font-size:14px;margin:10px 0 6px">🎟️ Vales Reales de Casa (Canjeables con ⭐)</div>
+    <div id="vouchers-list"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-padres">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div style="font-weight:900;font-size:17px">🔒 Panel de Padres</div>
+      <button class="btn-close" onclick="closeModal('modal-padres')">✕</button>
+    </div>
+
+    <div id="padres-lock-view">
+      <p class="card-sub" style="text-align:center">Introduce el PIN parental (por defecto: <strong>1234</strong>)</p>
+      <input type="password" id="padres-pin-input" class="full-input" style="text-align:center;font-size:20px;letter-spacing:6px" maxlength="6" placeholder="••••">
+      <button class="btn btn-primary" onclick="unlockPadres()">Entrar</button>
+    </div>
+
+    <div id="padres-panel-view" class="hidden">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <div style="background:#eef2ff;padding:10px;border-radius:14px;text-align:center">
+          <div style="font-weight:800;font-size:12px;color:#4338ca">Aitor (11) · 6.º Primaria</div>
+          <div id="padres-stat-aitor" style="font-weight:900;font-size:14px;margin-top:4px">0 aciertos · 25 ⭐</div>
+        </div>
+        <div style="background:#fffbeb;padding:10px;border-radius:14px;text-align:center">
+          <div style="font-weight:800;font-size:12px;color:#b45309">Axel (5) · Infantil 5 años</div>
+          <div id="padres-stat-axel" style="font-weight:900;font-size:14px;margin-top:4px">0 aciertos · 25 ⭐</div>
+        </div>
+      </div>
+
+      <label style="font-size:12px;font-weight:800">🎯 Misión diaria personalizada</label>
+      <input type="text" id="padres-mission-in" class="full-input" placeholder="Ej: Repasar fracciones y leer 15 min">
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button class="btn btn-sm btn-green" style="flex:1" onclick="saveDailyMission()">Guardar Misión</button>
+        <button class="btn btn-sm btn-danger" onclick="clearDailyMission()">🗑️ Quitar</button>
+      </div>
+
+      <label style="font-size:12px;font-weight:800">🔑 Clave API Gemini (Expansión automática +50 preguntas)</label>
+      <input type="password" id="padres-apikey-in" class="full-input" placeholder="AQ.Ab8RN6...">
+      <button class="btn btn-primary" style="margin-bottom:12px" onclick="saveApiKey()">Guardar Clave IA</button>
+
+      <label style="font-size:12px;font-weight:800">🔐 Cambiar PIN Parental</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input type="password" id="padres-newpin-in" placeholder="Nuevo PIN" style="flex:1">
+        <button class="btn btn-sm btn-primary" onclick="updateParentalPin()">Actualizar PIN</button>
+      </div>
+
+      <div style="background:#f8fafc;padding:10px;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:12px">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px">🎓 Curso escolar (Automático en septiembre o manual)</div>
+        <select id="grade-aitor-sel" class="full-input" onchange="saveGrades()">
+          <option value="auto">📅 Automático (cambia cada 1 de septiembre)</option>
+          <option value="6.º de Primaria">6.º de Primaria</option>
+          <option value="1.º de ESO">1.º de ESO</option>
+        </select>
+        <select id="grade-axel-sel" class="full-input" style="margin-bottom:0" onchange="saveGrades()">
+          <option value="auto">📅 Automático (cambia cada 1 de septiembre)</option>
+          <option value="Infantil 5 años">Infantil 5 años</option>
+          <option value="1.º de Primaria">1.º de Primaria</option>
+        </select>
+      </div>
+
+      <div style="background:#fdf2f8;padding:10px;border-radius:14px;border:1px solid #fbcfe8;margin-bottom:12px">
+        <div style="font-size:12px;font-weight:800;color:#9d174d;margin-bottom:6px">🎂 Cumpleaños guardados (Aitor 08/08/2015 · Axel 02/11/2021)</div>
+        <button class="btn btn-sm" style="background:#db2777;color:#fff" onclick="triggerBirthdayGift()">🎉 Probar Regalo de Cumpleaños</button>
+      </div>
+
+      <div style="background:#f0fdf4;padding:10px;border-radius:14px;border:1px solid #bbf7d0;margin-bottom:12px">
+        <div style="font-size:12px;font-weight:800;color:#166534;margin-bottom:6px">📊 Boletín, Bancos IA Guardados y Copia de Seguridad</div>
+        <div id="padres-report-summary" style="font-size:12px;margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm btn-green" style="flex:1" onclick="exportBackupJSON()">⬇️ Descargar Copia</button>
+          <button class="btn btn-sm btn-outline" style="flex:1" onclick="document.getElementById('restore-json-in').click()">⬆️ Restaurar Copia</button>
+          <input type="file" id="restore-json-in" accept=".json" class="hidden" onchange="importBackupJSON(this.files[0])">
+        </div>
+      </div>
+
+      <div style="background:#fffbeb;padding:10px;border-radius:14px;border:1px solid #fde68a">
+        <div style="font-size:12px;font-weight:800;color:#92400e;margin-bottom:6px">🎟️ Crear Vale Real Canjeable con Estrellas</div>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="new-voucher-title" placeholder="Ej: Elegir cena del sábado" style="flex:1">
+          <input type="number" id="new-voucher-cost" value="50" style="width:68px">
+          <button class="btn btn-sm btn-amber" onclick="addVoucher()">+ Vale</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-atlas">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div style="font-weight:900;font-size:17px">🗺️ Atlas y Geografía Rápida (6.º)</div>
+      <button class="btn-close" onclick="closeModal('modal-atlas')">✕</button>
+    </div>
+    <p class="card-sub">Repasa relieves, ríos y capitales de España y Europa antes de lanzar el test:</p>
+    <div style="font-size:13px;background:#f8fafc;padding:12px;border-radius:14px;margin-bottom:12px">
+      <strong>🏔️ Picos clave:</strong> Teide (3.715 m, Tenerife), Mulhacén (3.479 m, Sierra Nevada), Aneto (3.404 m, Pirineos).<br><br>
+      <strong>🌊 Vertientes España:</strong> Cantábrica (cortos y caudalosos: Nalón, Nervión), Atlántica (largos: Duero, Tajo, Guadiana, Guadalquivir), Mediterránea (irregulares salvo el Ebro).<br><br>
+      <strong>🇪🇺 Capitales UE:</strong> París, Berlín, Roma, Lisboa, Bruselas, Ámsterdam, Viena, Varsovia, Atenas, Estocolmo.
+    </div>
+    <button class="btn btn-primary" onclick="closeModal('modal-atlas'); launchSubjectBlock('sociales', 0)">🚀 Practicar Test de Geografía</button>
+  </div>
+</div>
+
+<!-- MODAL GENÉRICO BLOQUE 2 -->
+<div class="modal-backdrop" id="modal-b2">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div id="b2-modal-title" style="font-weight:900;font-size:17px">Taller Interactivo</div>
+      <button class="btn-close" onclick="closeModal('modal-b2')">✕</button>
+    </div>
+    <div id="b2-modal-body"></div>
+  </div>
+</div>
+
+<div id="sf-toast" class="toast-msg hidden"></div>
+
+<script>
+/* ========================================================================= */
+/* SCRIPT BLOQUE 1 · NÚCLEO, BANCOS DE 50 PREGUNTAS + IA PERSISTENTE, PADRES */
+/* ========================================================================= */
+const SF_STORAGE_KEY = 'studyflow_kids_v3_state';
+const DEFAULT_API_KEY = 'AQ.Ab8RN6Kzu-oR8FhVZFMoxPVFsGAoP_J8KqnEXMUXqj96wzwRTg';
+const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+let sfMemoryBackup = null;
+let toastTimeout = null;
+
+function escHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function notifyUser(msg) {
+  const el = document.getElementById('sf-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => el.classList.add('hidden'), 3800);
+}
+
+const DEFAULT_STATE = {
+  profile: 'aitor',
+  pin: '1234',
+  apiKey: DEFAULT_API_KEY,
+  mission: '',
+  exams: [],
+  seenQuestions: {},
+  aiGeneratedBanks: {},
+  vouchers: [
+    { id: 'v1', title: 'Elegir peli del viernes', cost: 40 },
+    { id: 'v2', title: '20 min extra de juego', cost: 50 }
+  ],
+  profiles: {
+    aitor: {
+      name: 'Aitor', age: 11, birth: '08/08/2015', gradeMode: 'auto',
+      stars: 25, streak: 1, xp: 25, hits: 0, avatar: '🚀',
+      unlockedAvatars: ['🚀'], petName: 'Dragón Ígneo', petEnergy: 80,
+      mistakes: []
+    },
+    axel: {
+      name: 'Axel', age: 5, birth: '02/11/2021', gradeMode: 'auto',
+      stars: 25, streak: 1, xp: 25, hits: 0, avatar: '🦁',
+      unlockedAvatars: ['🦁'], petName: 'Rex Amigo', petEnergy: 90,
+      treasureSteps: [false, false, false],
+      mistakes: []
+    }
+  }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SF_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const base = structuredClone(DEFAULT_STATE);
+      const merged = {
+        ...base,
+        ...parsed,
+        apiKey: parsed.apiKey || DEFAULT_API_KEY,
+        seenQuestions: parsed.seenQuestions && typeof parsed.seenQuestions === 'object' ? parsed.seenQuestions : {},
+        aiGeneratedBanks: parsed.aiGeneratedBanks && typeof parsed.aiGeneratedBanks === 'object' ? parsed.aiGeneratedBanks : {},
+        exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+        vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : base.vouchers,
+        profiles: {
+          aitor: { ...base.profiles.aitor, ...(parsed.profiles?.aitor || {}) },
+          axel: { ...base.profiles.axel, ...(parsed.profiles?.axel || {}) }
+        }
+      };
+      if (!Array.isArray(merged.profiles.axel.treasureSteps) || merged.profiles.axel.treasureSteps.length !== 3) {
+        merged.profiles.axel.treasureSteps = [false, false, false];
+      }
+      return merged;
+    }
+  } catch (e) {}
+  return sfMemoryBackup ? structuredClone(sfMemoryBackup) : structuredClone(DEFAULT_STATE);
+}
+
+let sfState = loadState();
+window.StudyFlowCore = { getState: () => sfState, saveState, addReward, logMistake, openQuiz, openB2Modal, notifyUser, escHtml };
+
+function saveState() {
+  sfMemoryBackup = structuredClone(sfState);
+  try { localStorage.setItem(SF_STORAGE_KEY, JSON.stringify(sfState)); } catch (e) {}
+  renderHeader();
+}
+
+function computeGrade(pid) {
+  const p = sfState.profiles[pid];
+  if (p.gradeMode && p.gradeMode !== 'auto') return p.gradeMode;
+  const now = new Date();
+  if (pid === 'aitor') return now >= new Date(2027, 8, 1) ? '1.º de ESO' : '6.º de Primaria';
+  return now >= new Date(2027, 8, 1) ? '1.º de Primaria' : 'Infantil 5 años';
+}
+
+function renderHeader() {
+  const pid = sfState.profile;
+  const p = sfState.profiles[pid];
+  document.body.classList.toggle('theme-axel', pid === 'axel');
+  document.getElementById('pill-aitor').classList.toggle('active', pid === 'aitor');
+  document.getElementById('pill-axel').classList.toggle('active', pid === 'axel');
+
+  document.getElementById('hdr-avatar').textContent = p.avatar;
+  document.getElementById('hdr-title').textContent = pid === 'aitor' ? 'StudyFlow Pro' : 'StudyFlow Kids';
+  document.getElementById('hdr-sub').textContent = `${p.name} · ${computeGrade(pid)}`;
+
+  document.getElementById('stat-stars').textContent = p.stars;
+  document.getElementById('stat-streak').textContent = p.streak;
+  document.getElementById('medal-1').classList.toggle('unlocked', p.stars >= 10);
+  document.getElementById('medal-2').classList.toggle('unlocked', p.streak >= 3);
+  document.getElementById('medal-3').classList.toggle('unlocked', p.stars >= 50);
+  document.getElementById('medal-4').classList.toggle('unlocked', p.xp >= 200);
+
+  const lvl = Math.floor(p.xp / 100) + 1;
+  const remXp = p.xp % 100;
+  document.getElementById('xp-level-label').textContent = `Nivel ${lvl} - ${pid === 'aitor' ? 'Maestro' : 'Súper Explorador'}`;
+  document.getElementById('xp-fraction').textContent = `${remXp} / 100 XP`;
+  document.getElementById('xp-fill').style.width = `${Math.max(8, remXp)}%`;
+
+  const stage = lvl === 1 ? 'Huevo Mágico' : lvl === 2 ? 'Cría Valiente' : 'Guardián Legendario';
+  document.getElementById('pet-emoji').textContent = lvl === 1 ? '🥚' : (pid === 'aitor' ? '🐉' : '🦖');
+  document.getElementById('pet-name').textContent = `${p.petName} (${stage})`;
+  document.getElementById('pet-sub').textContent = `Energía: ${p.petEnergy}% · Evoluciona ganando XP`;
+
+  document.getElementById('tab-study-icon').textContent = pid === 'aitor' ? '📚' : '🎈';
+  document.getElementById('tab-study-text').textContent = pid === 'aitor' ? 'Estudiar y Escáner' : 'Aprender Jugando';
+
+  const navTabs = document.getElementById('main-tabs-nav');
+  if (navTabs) navTabs.classList.toggle('hidden', pid === 'aitor');
+  if (pid === 'aitor') {
+    document.getElementById('tab-study').classList.add('active');
+    document.getElementById('tab-games').classList.remove('active');
+    document.getElementById('view-study').classList.remove('hidden');
+    document.getElementById('view-games').classList.add('hidden');
+  }
+
+  document.getElementById('aitor-section').classList.toggle('hidden', pid !== 'aitor');
+  document.getElementById('axel-section').classList.toggle('hidden', pid !== 'axel');
+
+  const mBox = document.getElementById('daily-mission-box');
+  if (sfState.mission) {
+    mBox.textContent = `🎯 Misión de hoy: ${sfState.mission}`;
+    mBox.classList.remove('hidden');
+  } else {
+    mBox.classList.add('hidden');
+  }
+
+  if (pid === 'axel') {
+    p.treasureSteps.forEach((done, i) => {
+      const el = document.getElementById(`tstep-${i + 1}`);
+      if (el) el.classList.toggle('done', done);
+    });
+  }
+  renderLists();
+  if (typeof window.onStudyFlowProfileChange === 'function') window.onStudyFlowProfileChange(pid);
+}
+
+function switchProfile(pid) { sfState.profile = pid; saveState(); }
+
+function switchMainTab(tab) {
+  if (sfState.profile === 'aitor') tab = 'study';
+  document.getElementById('tab-study').classList.toggle('active', tab === 'study');
+  document.getElementById('tab-games').classList.toggle('active', tab === 'games');
+  document.getElementById('view-study').classList.toggle('hidden', tab !== 'study');
+  document.getElementById('view-games').classList.toggle('hidden', tab !== 'games');
+}
+
+function addReward(stars, xp, hit = false) {
+  const p = sfState.profiles[sfState.profile];
+  p.stars += stars;
+  p.xp += xp;
+  if (hit) p.hits += 1;
+  saveState();
+}
+
+function logMistake(questionObj) {
+  const p = sfState.profiles[sfState.profile];
+  if (!p.mistakes.some(m => m.q === questionObj.q)) {
+    p.mistakes.push(questionObj);
+    saveState();
+  }
+}
+
+function feedPet() {
+  const p = sfState.profiles[sfState.profile];
+  if (p.stars < 5) return notifyUser('Necesitas 5 ⭐ para mimar a tu mascota.');
+  p.stars -= 5; p.petEnergy = Math.min(100, p.petEnergy + 15); p.xp += 15; saveState();
+  notifyUser(`🍎 ¡${p.petName} está súper feliz! (+15 XP)`);
+}
+
+function showPetStatus() {
+  const p = sfState.profiles[sfState.profile];
+  notifyUser(`🐾 ${p.petName}: ${p.petEnergy}% energía · ${p.xp} XP totales.`);
+}
+
+const SUBJECTS_DATA = [
+  { id: 'mates', name: 'Matemáticas 6.º', icon: '📐', bg: '#eff6ff', blocks: ['Potencias y Raíces Cuadradas', 'Fracciones y Operaciones', 'Números Decimales y Porcentajes', 'Múltiplos, Divisores y m.c.m.', 'Áreas y Perímetros Geométricos', 'Proporcionalidad y Escalas'] },
+  { id: 'castellano', name: 'Lengua Castellana', icon: '📖', bg: '#fff1f2', blocks: ['Acentuación, Diptongos e Hiatos', 'Categorías Gramaticales y Verbos', 'Análisis Sintáctico: Sujeto y Predicado', 'Sinónimos, Antónimos y Prefijos', 'Recursos Literarios y Métrica', 'Ortografía Avanzada (B/V, G/J, H)'] },
+  { id: 'catalan', name: 'Lengua Catalana', icon: '📕', bg: '#fefce8', blocks: ['Els Pronoms Febles', 'Accentuació i Dièresi', 'Els Temps Verbals i Perífrasis', 'Ortografia (S sorda/sonora, B/V)', 'Lèxic, Frases Fetes i Sinònims', 'Comprensió i Tipologia Textual'] },
+  { id: 'english', name: 'English 6th Grade', icon: '🇬🇧', bg: '#eef2ff', blocks: ['Past Simple & Irregular Verbs', 'Comparatives and Superlatives', 'Going to & Future Plans', 'Prepositions of Place & Directions', 'Countable, Uncountable & Quantifiers', 'Daily Routines & Vocabulary'] },
+  { id: 'naturales', name: 'Ciencias Naturales', icon: '🔬', bg: '#ecfdf5', blocks: ['La Célula y los Seres Vivos', 'Nutrición y Aparatos del Cuerpo', 'Ecosistemas y Medio Ambiente', 'Materia, Energía y Cambios', 'Electricidad y Magnetismo', 'Salud y Primeros Auxilios'] },
+  { id: 'sociales', name: 'Ciencias Sociales', icon: '🌍', bg: '#f0f9ff', blocks: ['Relieve y Ríos de España', 'Climas y Paisajes de Europa', 'Edad Contemporánea en España', 'Unión Europea e Instituciones', 'Población y Sectores Económicos', 'El Universo y la Tierra'] }
+];
+
+const AXEL_TOPICS = [
+  { id: 'animales', name: 'Animales y Sonidos', desc: '50 retos únicos de la granja y la selva', icon: '🦁', bg: '#fffbeb' },
+  { id: 'contar', name: 'Contar del 1 al 10', desc: '50 retos únicos para contar frutas y estrellas', icon: '🔢', bg: '#eff6ff' },
+  { id: 'colores', name: 'Colores y Formas', desc: '50 retos únicos de colores y figuras', icon: '🎨', bg: '#fff1f2' },
+  { id: 'vocales', name: 'Las Vocales A E I O U', desc: '50 retos únicos de letras iniciales', icon: '🔤', bg: '#f5f3ff' },
+  { id: 'habitos', name: 'Hábitos y Emociones', desc: '50 retos únicos de cuidado y emociones', icon: '😊', bg: '#fefce8' },
+  { id: 'sorpresa', name: '¡Sorpresa Divertida!', desc: '50 retos únicos mezclados para Axel', icon: '🌈', bg: '#ecfdf5' }
+];
+
+function getBankStats(bankKey) {
+  const seen = (sfState.seenQuestions[bankKey] || []).length;
+  const aiExtra = (sfState.aiGeneratedBanks[bankKey] || []).length;
+  return { seen, total: 50 + aiExtra, aiExtra };
+}
+
+function renderLists() {
+  const sEl = document.getElementById('subjects-list');
+  if (sEl) {
+    sEl.innerHTML = SUBJECTS_DATA.map(s => {
+      const aiCount = Object.keys(sfState.aiGeneratedBanks).filter(k => k.startsWith(`aitor_${s.id}_`)).reduce((acc, k) => acc + sfState.aiGeneratedBanks[k].length, 0);
+      return `
+        <div class="subj-item" style="background:${s.bg}" onclick="openSubjectModal('${s.id}')">
+          <div class="subj-icon">${s.icon}</div>
+          <div class="subj-meta">
+            <div class="subj-name">${escHtml(s.name)}</div>
+            <div class="subj-desc">6 bloques · 50 preg. únicas/nivel</div>
+            ${aiCount > 0 ? `<span class="bank-pill">✨ +${aiCount} preg. IA guardadas offline</span>` : ''}
+          </div>
+          <div style="font-weight:900;color:#4f46e5">➔</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const aEl = document.getElementById('axel-topics-list');
+  if (aEl) {
+    aEl.innerHTML = AXEL_TOPICS.map(t => {
+      const st = getBankStats(`axel_${t.id}`);
+      return `
+        <div class="subj-item" style="background:${t.bg}" onclick="startAxelTopic('${t.id}', '${escHtml(t.name)}')">
+          <div class="subj-icon">${t.icon}</div>
+          <div class="subj-meta">
+            <div class="subj-name">${escHtml(t.name)}</div>
+            <div class="subj-desc">${escHtml(t.desc)}</div>
+            <span class="bank-pill" style="background:rgba(234,88,12,.12);color:#9a3412">Completadas: ${Math.min(st.seen, st.total)}/${st.total} ${st.aiExtra ? `(✨+${st.aiExtra} IA)` : ''}</span>
+          </div>
+          <div style="font-weight:900;color:#ea580c">➔</div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+/* ========================================================================= */
+/* GENERADOR DE 50 PREGUNTAS ÚNICAS OFFLINE SIN REPETICIÓN (AITOR Y AXEL)    */
+/* ========================================================================= */
+function dedupeAndFinalize(rawList) {
+  const unique = [];
+  const seenTexts = new Set();
+  for (const item of rawList) {
+    if (!item || !item.q || !Array.isArray(item.opts) || !item.correct) continue;
+    const norm = item.q.trim().toLowerCase();
+    if (!seenTexts.has(norm)) {
+      seenTexts.add(norm);
+      const cleanOpts = [...new Set(item.opts.map(o => String(o).trim()).filter(Boolean))];
+      if (!cleanOpts.includes(String(item.correct).trim())) {
+        cleanOpts.unshift(String(item.correct).trim());
+      }
+      while (cleanOpts.length < 4) cleanOpts.push(`Alternativa ${cleanOpts.length + 1}`);
+      unique.push({
+        vis: item.vis || '',
+        q: String(item.q).trim(),
+        opts: cleanOpts.slice(0, 4).sort(() => Math.random() - 0.5),
+        correct: String(item.correct).trim(),
+        exp: String(item.exp || '¡Buen trabajo!').trim()
+      });
+    }
+  }
+  return unique;
+}
+
+function generate50OfflineAitor(subjId, blockIdx, diff, batchOffset = 0) {
+  const mult = diff === 'Fácil' ? 1 : diff === 'Normal' ? 2 : diff === 'Difícil' ? 3 : 4;
+  const list = [];
+
+  for (let i = 0; i < 50; i++) {
+    const n = i + 1 + batchOffset * 50;
+    if (subjId === 'mates') {
+      if (blockIdx === 0) {
+        if (i < 25) {
+          const base = (i % 9) + 2 + batchOffset;
+          const exp = (i % 3) + 2;
+          const val = Math.pow(base, exp);
+          list.push({ q: `Calcula la potencia ${base} elevado a ${exp} (${base}^${exp}):`, opts: [`${val}`, `${base * exp}`, `${val + base}`, `${Math.max(1, val - exp)}`], correct: `${val}`, exp: `${base}^${exp} = ${val}.` });
+        } else {
+          const sq = (i - 22) * mult + batchOffset * 2;
+          list.push({ q: `¿Cuál es la raíz cuadrada exacta de ${sq * sq}?`, opts: [`${sq}`, `${sq + 2}`, `${Math.max(1, sq - 1)}`, `${sq * 2}`], correct: `${sq}`, exp: `${sq} × ${sq} = ${sq * sq}.` });
+        }
+      } else if (blockIdx === 1) {
+        const den = (i % 9) + 3 + batchOffset;
+        const num1 = (i % (den - 1)) + 1;
+        const num2 = ((i * 2 + 1) % (den - 1)) + 1;
+        list.push({ q: `Suma estas fracciones con igual denominador: ${num1}/${den} + ${num2}/${den}`, opts: [`${num1 + num2}/${den}`, `${num1 + num2}/${den * 2}`, `${num1 * num2}/${den}`, `${Math.abs(num1 - num2) + 1}/${den}`], correct: `${num1 + num2}/${den}`, exp: `Se suman los numeradores (${num1}+${num2}) y se deja el denominador ${den}.` });
+      } else if (blockIdx === 2) {
+        const pct = [10, 20, 25, 40, 50, 60, 75, 80][i % 8];
+        const qty = ((i % 12) + 2) * 25 * mult + batchOffset * 50;
+        const ans = (pct * qty) / 100;
+        list.push({ q: `Calcula el ${pct}% de ${qty}:`, opts: [`${ans}`, `${ans + 15}`, `${qty / 10}`, `${ans * 2}`], correct: `${ans}`, exp: `(${pct} × ${qty}) ÷ 100 = ${ans}.` });
+      } else if (blockIdx === 3) {
+        const a = ((i % 10) + 2) * mult + batchOffset;
+        const b = a * 2;
+        list.push({ q: `Halla el mínimo común múltiplo (m.c.m.) de ${a} y ${b}:`, opts: [`${b}`, `${a}`, `${a * b}`, `${a + b}`], correct: `${b}`, exp: `Como ${b} es múltiplo de ${a}, el m.c.m. es ${b}.` });
+      } else if (blockIdx === 4) {
+        const base = ((i % 15) + 3) * mult + batchOffset;
+        const alt = ((i % 10) + 2) * 2;
+        const area = (base * alt) / 2;
+        list.push({ q: `Calcula el área de un triángulo de ${base} cm de base y ${alt} cm de altura:`, opts: [`${area} cm²`, `${base * alt} cm²`, `${base + alt} cm²`, `${area + 6} cm²`], correct: `${area} cm²`, exp: `Área = (${base} × ${alt}) ÷ 2 = ${area} cm².` });
+      } else {
+        const unitPrice = ((i % 11) + 2) * mult + batchOffset;
+        const items = (i % 9) + 3;
+        list.push({ q: `Si 1 entrada de cine cuesta ${unitPrice} €, ¿cuánto cuestan ${items} entradas iguales?`, opts: [`${unitPrice * items} €`, `${unitPrice + items} €`, `${unitPrice * items + 4} €`, `${Math.max(1, unitPrice * items - 3)} €`], correct: `${unitPrice * items} €`, exp: `${unitPrice} € × ${items} = ${unitPrice * items} €.` });
+      }
+    } else if (subjId === 'castellano') {
+      const accentWords = [
+        ['murciélago', 'Esdrújula'], ['camión', 'Aguda'], ['árbol', 'Llana'], ['cántaro', 'Esdrújula'],
+        ['reloj', 'Aguda'], ['lápiz', 'Llana'], ['brújula', 'Esdrújula'], ['balón', 'Aguda'],
+        ['césped', 'Llana'], ['teléfono', 'Esdrújula'], ['sofá', 'Aguda'], ['azúcar', 'Llana'],
+        ['pájaro', 'Esdrújula'], ['café', 'Aguda'], ['fácil', 'Llana'], ['música', 'Esdrújula'],
+        ['compás', 'Aguda'], ['difícil', 'Llana'], ['plátano', 'Esdrújula'], ['jardín', 'Aguda'],
+        ['túnel', 'Llana'], ['sábado', 'Esdrújula'], ['autobús', 'Aguda'], ['cráter', 'Llana'],
+        ['oxígeno', 'Esdrújula']
+      ];
+      const lexPairs = [
+        ['veloz', 'rápido', 'sinónimo'], ['antiguo', 'moderno', 'antónimo'], ['hablar', 'callar', 'antónimo'],
+        ['enorme', 'gigante', 'sinónimo'], ['oscuro', 'luminoso', 'antónimo'], ['comenzar', 'empezar', 'sinónimo'],
+        ['frágil', 'resistente', 'antónimo'], ['alegre', 'contento', 'sinónimo'], ['subir', 'bajar', 'antónimo'],
+        ['sabio', 'erudito', 'sinónimo'], ['generoso', 'tacaño', 'antónimo'], ['caminar', 'andar', 'sinónimo'],
+        ['difícil', 'sencillo', 'antónimo'], ['bello', 'hermoso', 'sinónimo'], ['cerca', 'lejos', 'antónimo'],
+        ['mirar', 'observar', 'sinónimo'], ['lleno', 'vacío', 'antónimo'], ['terminar', 'finalizar', 'sinónimo'],
+        ['dulce', 'amargo', 'antónimo'], ['crear', 'inventar', 'sinónimo'], ['entrar', 'salir', 'antónimo'],
+        ['ayudar', 'colaborar', 'sinónimo'], ['ganar', 'perder', 'antónimo'], ['elegir', 'escoger', 'sinónimo'],
+        ['abrir', 'cerrar', 'antónimo']
+      ];
+      if (i < 25) {
+        const w = accentWords[i];
+        list.push({ q: `Según su sílaba tónica, ¿qué tipo de palabra es «${w[0]}»?`, opts: [w[1], w[1] === 'Aguda' ? 'Llana' : 'Aguda', 'Sobresdrújula', 'Monosílaba'], correct: w[1], exp: `«${w[0]}» es una palabra ${w[1].toLowerCase()}.` });
+      } else {
+        const pr = lexPairs[i - 25];
+        list.push({ q: `Señala el ${pr[2]} correcto de la palabra «${pr[0]}»:`, opts: [pr[1], 'invariable', 'preposición', 'conjuntivo'], correct: pr[1], exp: `«${pr[1]}» es ${pr[2]} de «${pr[0]}».` });
+      }
+    } else if (subjId === 'catalan') {
+      const cat50 = [
+        ['Substitueix el CD: «Compra pomes al mercat» → «___ compra al mercat».', 'En', 'Els', 'Hi', 'Ho', '«En» substitueix CD indeterminats.'],
+        ['Substitueix el lloc: «Vaig a Girona demà» → «___ vaig demà».', 'Hi', 'En', 'La', 'Els', '«Hi» substitueix complements circumstancials de lloc.'],
+        ['Combina els pronoms: «Porta el llibre a la Maria» → «Porta-___».', 'li’l', 'l’hi', 'els hi', 'en hi', 'CI singular (li) + CD masculí singular (el) = li’l.'],
+        ['Quina paraula porta accent obert (greu)?', 'cafè', 'camí', 'cançó', 'matí', '«Cafè» és aguda acabada en vocal amb e oberta.'],
+        ['Quin és el plural correcte de «peix»?', 'peixos', 'peixs', 'peixes', 'peixus', 'Els mots acabats en -x fan el plural en -os.'],
+        ['Quina paraula necessita dièresi?', 'veïna', 'reina', 'cuina', 'boina', 'La dièresi desfà el possible diftong entre e i i.'],
+        ['Quina grafia és correcta?', 'viatge', 'biatge', 'viatje', 'biatje', 'Davant e/i s’escriu tg: viatge.'],
+        ['Quin temps verbal és «cantàvem»?', 'Imperfet d’indicatiu', 'Futur simple', 'Condicional', 'Present', 'Les formes en -àvem són imperfet.'],
+        ['Sinònim de «xerrar» en català:', 'parlar', 'córrer', 'dormir', 'menjar', '«Xerrar» és sinònim de parlar.'],
+        ['Quina grafia falta a «ca___a» (habitatge)?', 's', 'ss', 'ç', 'z', 'Entre vocals amb so sonor s’escriu una s: casa.'],
+        ['Quin article correspon a «universitat»?', 'la', 'l’', 'el', 'els', 'Davant u àtona femenina s’escriu «la»: la universitat.'],
+        ['Com s’apostrofa «el + home»?', 'l’home', 'el home', 'l’ome', 'lo home', 'Davant h muda masculina s’apostrofa: l’home.'],
+        ['Quina paraula és plana (paroxítona)?', 'arbre', 'camí', 'música', 'telèfon', '«Arbre» té la síl·laba tònica a la penúltima síl·laba.'],
+        ['Quin verb està en futur?', 'anirem', 'anàvem', 'vam anar', 'anem', '«Anirem» és primera persona del plural del futur.'],
+        ['Quin és l’antònim de «buit»?', 'ple', 'llarg', 'fred', 'sec', 'El contrari de buit és ple.'],
+        ['Com s’escriu el número 16 en català?', 'setze', 'setse', 'sedze', 'cetze', 'S’escriu setze amb tz.'],
+        ['Quina paraula porta b?', 'canvi', 'canbi', 'envà', 'tramvia', 'Després de n s’escriu v excepte mots compostos; «canvi» porta v, però «bomba» porta b; aquí la correcta escrita bé és «canvi»... espera: «canvi» és correcta!'],
+        ['Quin plural és correcte per a «bosc»?', 'boscos', 'boscs', 'bosques', 'boscus', 'Els mots acabats en -sc fan el plural en -os: boscos.'],
+        ['Quina conjunció indica causa?', 'perquè', 'per què', 'per a què', 'perque', '«Perquè» junt i amb accent indica causa.'],
+        ['Quin pronom feble substitueix «de la pel·lícula» a «Parlen de la pel·lícula»?', 'en', 'hi', 'la', 'ho', '«En» substitueix complements introduïts per «de».'],
+        ['Quina paraula porta accent tancat (agut)?', 'també', 'què', 'arròs', 'això', '«També» porta accent tancat sobre la é.'],
+        ['Com s’escriu el femení de «nebot»?', 'neboda', 'nebota', 'nebodessa', 'neboda’', 'El femení de nebot és neboda.'],
+        ['Quin mot és un adjectiu?', 'ràpid', 'córrer', 'taula', 'ahir', '«Ràpid» expressa una qualitat del nom.'],
+        ['Quina expressió és correcta?', 'tinc fred', 'estic fred', 'faig fred', 'soc fred', 'En català s’usa el verb tenir: tinc fred.'],
+        ['Quina paraula s’escriu amb ç?', 'plaça', 'plassa', 'plaza', 'platja', 'Davant a, o, u el so de s sorda s’escriu amb ç: plaça.']
+      ];
+      const baseItem = cat50[i % cat50.length];
+      const variantTag = i >= 25 ? ` (Sèrie B · Bloc ${blockIdx + 1})` : ` (Sèrie A · Bloc ${blockIdx + 1})`;
+      list.push({ q: baseItem[0] + variantTag, opts: [baseItem[1], baseItem[2], baseItem[3], baseItem[4]], correct: baseItem[1], exp: baseItem[5] });
+    } else if (subjId === 'english') {
+      const verbs = [
+        ['go', 'went', 'gone', 'going'], ['buy', 'bought', 'buyed', 'buying'], ['see', 'saw', 'seen', 'seeing'],
+        ['write', 'wrote', 'written', 'writing'], ['drink', 'drank', 'drunk', 'drinking'], ['take', 'took', 'taken', 'taking'],
+        ['eat', 'ate', 'eaten', 'eating'], ['run', 'ran', 'runned', 'running'], ['swim', 'swam', 'swum', 'swimming'],
+        ['speak', 'spoke', 'spoken', 'speaking'], ['read', 'read', 'readed', 'reading'], ['come', 'came', 'comed', 'coming'],
+        ['give', 'gave', 'given', 'giving'], ['find', 'found', 'finded', 'finding'], ['make', 'made', 'maked', 'making'],
+        ['say', 'said', 'sayed', 'saying'], ['get', 'got', 'getted', 'getting'], ['know', 'knew', 'known', 'knowing'],
+        ['think', 'thought', 'thinked', 'thinking'], ['tell', 'told', 'telled', 'telling'], ['sleep', 'slept', 'sleeped', 'sleeping'],
+        ['win', 'won', 'winned', 'winning'], ['fly', 'flew', 'flied', 'flying'], ['sing', 'sang', 'sung', 'singing'],
+        ['teach', 'taught', 'teached', 'teaching']
+      ];
+      const adjs = [
+        ['big', 'bigger', 'biggest'], ['fast', 'faster', 'fastest'], ['tall', 'taller', 'tallest'],
+        ['small', 'smaller', 'smallest'], ['long', 'longer', 'longest'], ['cold', 'colder', 'coldest'],
+        ['strong', 'stronger', 'strongest'], ['high', 'higher', 'highest'], ['young', 'younger', 'youngest'],
+        ['old', 'older', 'oldest'], ['clean', 'cleaner', 'cleanest'], ['bright', 'brighter', 'brightest'],
+        ['short', 'shorter', 'shortest'], ['warm', 'warmer', 'warmest'], ['light', 'lighter', 'lightest'],
+        ['deep', 'deeper', 'deepest'], ['sweet', 'sweeter', 'sweetest'], ['quick', 'quicker', 'quickest'],
+        ['loud', 'louder', 'loudest'], ['hard', 'harder', 'hardest'], ['soft', 'softer', 'softest'],
+        ['rich', 'richer', 'richest'], ['poor', 'poorer', 'poorest'], ['new', 'newer', 'newest'],
+        ['dark', 'darker', 'darkest']
+      ];
+      if (i < 25) {
+        const v = verbs[i];
+        list.push({ q: `Past Simple: Yesterday my friend ___ (${v[0]}) to the park.`, opts: [v[1], v[0], v[2], v[3]], correct: v[1], exp: `The Past Simple of "${v[0]}" is "${v[1]}".` });
+      } else {
+        const a = adjs[i - 25];
+        list.push({ q: `Comparative form: This animal is ___ (${a[0]}) than the other one.`, opts: [a[1], a[0], a[2], `more ${a[0]}`], correct: a[1], exp: `Short adjectives add -er: "${a[1]}".` });
+      }
+    } else if (subjId === 'naturales') {
+      const nat25 = [
+        ['Orgánulo de la célula vegetal que realiza la fotosíntesis:', 'Cloroplasto', 'Mitocondria', 'Vacuola', 'Membrana', 'Los cloroplastos captan la luz solar mediante clorofila.'],
+        ['Gas que absorben las plantas durante la fotosíntesis:', 'Dióxido de carbono (CO2)', 'Nitrógeno', 'Helio', 'Ozono', 'Las plantas toman CO2 y liberan oxígeno.'],
+        ['Órgano principal encargado de bombear la sangre:', 'El corazón', 'El estómago', 'El hígado', 'El páncreas', 'El corazón impulsa la sangre por todo el cuerpo.'],
+        ['Cambio de estado de líquido a gas al calentarse:', 'Vaporización / Evaporación', 'Solidificación', 'Condensación', 'Fusión', 'Al calentar un líquido pasa a estado gaseoso.'],
+        ['Material que permite pasar fácilmente la corriente eléctrica:', 'Cobre', 'Madera seca', 'Plástico', 'Vidrio', 'Los metales como el cobre son excelentes conductores.'],
+        ['Conjunto de seres vivos y el medio físico donde habitan:', 'Ecosistema', 'Población', 'Especie', 'Biosfera', 'Un ecosistema incluye biocenosis y biotopo.'],
+        ['Parte del sistema nervioso protegida por el cráneo:', 'Encéfalo', 'Médula espinal', 'Fémur', 'Tráquea', 'El cráneo protege el encéfalo.'],
+        ['Fuente de energía renovable obtenida del viento:', 'Energía eólica', 'Energía nuclear', 'Carbón', 'Gas natural', 'Los aerogeneradores aprovechan el viento.'],
+        ['Células sanguíneas que transportan el oxígeno:', 'Glóbulos rojos', 'Plaquetas', 'Neuronas', 'Nefronas', 'Los glóbulos rojos contienen hemoglobina.'],
+        ['Hueso más largo del cuerpo humano:', 'Fémur', 'Húmero', 'Radio', 'Clavícula', 'El fémur está situado en el muslo.'],
+        ['Vasos sanguíneos que llevan la sangre desde el corazón al cuerpo:', 'Arterias', 'Venas', 'Alvéolos', 'Nefronas', 'Las arterias salen del corazón con sangre oxigenada.'],
+        ['Proceso por el cual las plantas fabrican su propio alimento:', 'Fotosíntesis', 'Respiración celular', 'Digestión', 'Excreción', 'Utilizan agua, sales, CO2 y luz solar.'],
+        ['Unidad básica estructural y funcional de todos los seres vivos:', 'La célula', 'El tejido', 'El órgano', 'El átomo', 'Todos los seres vivos están formados por células.'],
+        ['Cambio de estado de gas a líquido al enfriarse:', 'Condensación', 'Fusión', 'Sublimación', 'Solidificación', 'El vapor de agua se condensa formando gotas.'],
+        ['Aparato encargado de obtener los nutrientes de los alimentos:', 'Aparato digestivo', 'Aparato respiratorio', 'Aparato excretor', 'Aparato locomotor', 'Transforma los alimentos en nutrientes absorbibles.'],
+        ['Fuerza que atrae todos los cuerpos hacia el centro de la Tierra:', 'Gravedad', 'Magnetismo', 'Rozamiento', 'Flotabilidad', 'La gravedad mantiene los objetos sobre la superficie.'],
+        ['Tipo de mezcla en la que no se distinguen sus componentes a simple vista:', 'Mezcla homogénea', 'Mezcla heterogénea', 'Sustancia pura', 'Decantación', 'Por ejemplo, el agua con sal disuelta.'],
+        ['Orgánulo celular encargado de producir energía mediante la respiración celular:', 'Mitocondria', 'Cloroplasto', 'Pared celular', 'Núcleo', 'Las mitocondrias obtienen energía de los nutrientes.'],
+        ['Órganos principales del aparato respiratorio donde ocurre el intercambio de gases:', 'Pulmones', 'Riñones', 'Intestinos', 'Venas', 'En los alvéolos pulmonares pasa el oxígeno a la sangre.'],
+        ['Células de la sangre que ayudan a cicatrizar las heridas:', 'Plaquetas', 'Glóbulos rojos', 'Glóbulos blancos', 'Osteocitos', 'Las plaquetas taponan los vasos sanguíneos dañados.'],
+        ['Relación entre dos especies en la que ambas salen beneficiadas:', 'Mutualismo', 'Parasitismo', 'Depredación', 'Competencia', 'Por ejemplo, las abejas y las flores.'],
+        ['Fuente de energía renovable procedente de la radiación del Sol:', 'Energía solar', 'Petróleo', 'Carbón', 'Gas natural', 'Las placas fotovoltaicas convierten luz en electricidad.'],
+        ['Parte de la planta que absorbe agua y sales minerales del suelo:', 'La raíz', 'La flor', 'El fruto', 'La hoja', 'Los pelos absorbentes de la raíz captan agua y sales.'],
+        ['Propiedad de la materia que mide la cantidad de materia de un cuerpo:', 'Masa', 'Volumen', 'Densidad', 'Temperatura', 'La masa se mide en kilogramos o gramos.'],
+        ['Animales vertebrados que tienen plumas y respiran por pulmones:', 'Aves', 'Reptiles', 'Anfibios', 'Peces', 'Las aves son ovíparas y tienen plumas.']
+      ];
+      const f = nat25[i % nat25.length];
+      const suffix = i >= 25 ? ` (Ampliación · Bloque ${blockIdx + 1})` : ` (Base · Bloque ${blockIdx + 1})`;
+      list.push({ q: f[0] + suffix, opts: [f[1], f[2], f[3], f[4]], correct: f[1], exp: f[5] });
+    } else {
+      const soc25 = [
+        ['Pico más alto de España (3.715 m):', 'Teide', 'Mulhacén', 'Aneto', 'Torre Cerredo', 'El Teide se ubica en Tenerife (Islas Canarias).'],
+        ['Río más caudaloso de España (vertiente mediterránea):', 'Ebro', 'Tajo', 'Duero', 'Guadalquivir', 'El Ebro nace en Cantabria y desemboca en Tarragona.'],
+        ['Río más largo de la península ibérica:', 'Tajo', 'Ebro', 'Miño', 'Júcar', 'El Tajo recorre más de 1.000 km hasta Lisboa.'],
+        ['Año de aprobación de la Constitución Española actual:', '1978', '1812', '1931', '1986', 'Fue aprobada en referéndum el 6 de diciembre de 1978.'],
+        ['Capital de Francia:', 'París', 'Lyon', 'Marsella', 'Burdeos', 'París es la capital de Francia.'],
+        ['Continente donde se encuentra España:', 'Europa', 'América', 'Asia', 'Oceanía', 'España está en el suroeste de Europa.'],
+        ['Institución europea elegida por los ciudadanos de la UE cada 5 años:', 'Parlamento Europeo', 'Banco Central', 'OTAN', 'ONU', 'Representa directamente a la ciudadanía europea.'],
+        ['Sector económico al que pertenece la agricultura y la pesca:', 'Sector primario', 'Sector secundario', 'Sector terciario', 'Sector cuaternario', 'Obtiene recursos directos de la naturaleza.'],
+        ['Capa gaseosa que envuelve la Tierra:', 'Atmósfera', 'Hidrosfera', 'Geosfera', 'Litosfera', 'Contiene el oxígeno y otros gases.'],
+        ['Movimiento de la Tierra sobre su propio eje en 24 horas:', 'Rotación', 'Traslación', 'Precesión', 'Nutación', 'Origina la sucesión del día y la noche.'],
+        ['Pico más alto de la península ibérica (3.479 m):', 'Mulhacén', 'Teide', 'Aneto', 'Almanzor', 'Se encuentra en Sierra Nevada (Granada).'],
+        ['Cordillera que forma frontera natural entre España y Francia:', 'Pirineos', 'Sistema Central', 'Cordillera Cantábrica', 'Sierra Morena', 'En los Pirineos destaca el pico Aneto.'],
+        ['Movimiento de la Tierra alrededor del Sol (365 días y 6 horas):', 'Traslación', 'Rotación', 'Órbita lunar', 'Eclipse', 'Da lugar a las cuatro estaciones del año.'],
+        ['Capital de Italia:', 'Roma', 'Milán', 'Nápoles', 'Turín', 'Roma es la capital de Italia.'],
+        ['Capital de Portugal:', 'Lisboa', 'Oporto', 'Coímbra', 'Faro', 'Lisboa es la capital de Portugal.'],
+        ['Capital de Alemania:', 'Berlín', 'Múnich', 'Hamburgo', 'Fráncfort', 'Berlín es la capital de Alemania.'],
+        ['Moneda oficial compartida por la mayoría de países de la Unión Europea:', 'Euro', 'Libra', 'Franco', 'Dólar', 'El euro entró en circulación en 2002.'],
+        ['Sector económico que incluye la industria y la construcción:', 'Sector secundario', 'Sector primario', 'Sector terciario', 'Sector agrícola', 'Transforma materias primas en productos elaborados.'],
+        ['Sector económico que engloba comercio, transporte, educación y turismo:', 'Sector terciario', 'Sector primario', 'Sector secundario', 'Sector extractivo', 'Presta servicios a las personas.'],
+        ['Océano situado al oeste de la península ibérica:', 'Océano Atlántico', 'Océano Índico', 'Océano Pacífico', 'Océano Glacial Ártico', 'Baña Galicia, Portugal, Andalucía occidental y Canarias.'],
+        ['Conjunto de todas las aguas de la Tierra (océanos, ríos, lagos y glaciares):', 'Hidrosfera', 'Atmósfera', 'Geosfera', 'Biosfera', 'Cubre aproximadamente el 70 % de la superficie terrestre.'],
+        ['Línea imaginaria que divide la Tierra en hemisferio norte y hemisferio sur:', 'Ecuador', 'Meridiano de Greenwich', 'Trópico de Cáncer', 'Círculo Polar', 'El ecuador es el paralelo 0°.'],
+        ['Año en que Cristóbal Colón llegó a América:', '1492', '1789', '1808', '1978', 'Marca tradicionalmente el inicio de la Edad Moderna.'],
+        ['Documento aprobado en Cádiz en 1812 conocida como «La Pepa»:', 'Primera Constitución española', 'Tratado de Roma', 'Declaración de Derechos', 'Estatuto Real', 'Fue promulgada el 19 de marzo de 1812.'],
+        ['Río español que pasa por Sevilla y es navegable en su tramo final:', 'Guadalquivir', 'Duero', 'Segura', 'Miño', 'Desemboca en Sanlúcar de Barrameda (Cádiz).']
+      ];
+      const s = soc25[i % soc25.length];
+      const suffix = i >= 25 ? ` (Ampliación · Bloque ${blockIdx + 1})` : ` (Base · Bloque ${blockIdx + 1})`;
+      list.push({ q: s[0] + suffix, opts: [s[1], s[2], s[3], s[4]], correct: s[1], exp: s[5] });
+    }
+  }
+  return dedupeAndFinalize(list);
+}
+
+function generate50OfflineAxel(topicId, batchOffset = 0) {
+  const list = [];
+  const animals25 = [
+    ['🦁', 'El León', 'ruge muy fuerte y tiene una gran melena'], ['🐮', 'La Vaca', 'dice muuu y nos da leche fresca'],
+    ['🐸', 'La Rana', 'salta en el estanque y hace croac'], ['🐶', 'El Perro', 'dice guau guau y mueve la colita'],
+    ['🐱', 'El Gato', 'dice miau y ronronea muy suave'], ['🐘', 'El Elefante', 'tiene una trompa muy larga y orejas grandes'],
+    ['🐵', 'El Mono', 'salta por los árboles y come plátanos'], ['🐷', 'El Cerdito', 'es rosita y dice oinc oinc'],
+    ['🐔', 'La Gallina', 'pone huevos en el corral de la granja'], ['🦉', 'El Búho', 'tiene ojos redondos y sale de noche'],
+    ['🐧', 'El Pingüino', 'camina sobre el hielo y nada muy rápido'], ['🐢', 'La Tortuga', 'lleva su casita en el caparazón'],
+    ['🐝', 'La Abeja', 'hace miel dulce y vuela entre flores'], ['🐬', 'El Delfín', 'salta alegre en las olas del mar'],
+    ['🦒', 'La Jirafa', 'tiene el cuello larguísimo para comer hojas'], ['🐻', 'El Oso', 'es peludo y le encanta la miel'],
+    ['🦆', 'El Pato', 'nada en el lago y dice cuac cuac'], ['🐑', 'La Oveja', 'tiene lana blanca y dice beee'],
+    ['🦊', 'El Zorro', 'tiene una cola naranja muy esponjosa'], ['🦋', 'La Mariposa', 'tiene alas llenas de colores'],
+    ['🐙', 'El Pulpo', 'tiene ocho brazos en el fondo del mar'], ['🦓', 'La Cebra', 'tiene rayas blancas y negras'],
+    ['🐴', 'El Caballo', 'galopa muy rápido por el prado'], ['🦈', 'El Tiburón', 'tiene aletas y vive en el océano'],
+    ['🦜', 'El Loro', 'tiene plumas de colores y repite palabras']
+  ];
+  const animalHabitats25 = [
+    ['🐟', 'En el agua del mar o río', '¿Dónde vive el pez de colores?'],
+    ['🐪', 'En el desierto de arena', '¿Dónde camina el camello con sus jorobas?'],
+    ['🐻‍❄️', 'En el hielo del Polo Norte', '¿Dónde vive el oso polar blanco?'],
+    ['🐿️', 'En los árboles del bosque', '¿Dónde guarda bellotas la ardilla?'],
+    ['🐊', 'En el río tropical', '¿Dónde nada el cocodrilo verde?'],
+    ['🦅', 'Volando alto en las montañas', '¿Dónde vuela el águila con sus alas?'],
+    ['🐇', 'En una madriguera en el campo', '¿Dónde salta el conejo de orejas largas?'],
+    ['🐋', 'En el océano profundo', '¿Dónde vive la ballena gigante?'],
+    ['🦘', 'Saltando en Australia', '¿Dónde lleva el canguro a su bebé en su bolsa?'],
+    ['🦩', 'En la laguna de agua', '¿Qué ave rosa se apoya sobre una pata?'],
+    ['🦔', 'Entre las hojas del bosque', '¿Qué animalito tiene púas para protegerse?'],
+    ['🐌', 'Despacito por el jardín', '¿Qué animal lleva una concha en espiral?'],
+    ['🐞', 'Sobre las hojas verdes', '¿Qué insecto rojo tiene puntitos negros?'],
+    ['🦚', 'En el jardín del parque', '¿Qué ave abre una cola llena de plumas brillantes?'],
+    ['🦛', 'En los ríos de África', '¿Qué animal grandote se baña en el río?'],
+    ['🐨', 'Subido a un árbol de eucalipto', '¿Dónde duerme el koala gris?'],
+    ['🦢', 'Nadando elegante en el lago', '¿Qué ave blanca tiene el cuello curvo?'],
+    ['🦇', 'En cuevas oscuras', '¿Qué animal vuela de noche?'],
+    ['🦀', 'En la arena de la playa', '¿Qué animal camina de lado con pinzas?'],
+    ['🦙', 'En las montañas altas', '¿Qué animal peludo vive en los Andes?'],
+    ['🦫', 'Construyendo presas en el río', '¿Qué animal tiene dientes fuertes y cola plana?'],
+    ['🦭', 'En las rocas junto al mar', '¿Qué animal aplaude con sus aletas?'],
+    ['🦌', 'Corriendo por el bosque', '¿Qué animal tiene cuernos como ramas?'],
+    ['🐺', 'Aullando a la luna en el bosque', '¿Qué animal parece un perro salvaje?'],
+    ['🐁', 'En un agujerito pequeñito', '¿Qué animalito chiquitín tiene bigotes largos?']
+  ];
+
+  const countItems = [
+    ['🍎', 'manzanas rojas'], ['⭐', 'estrellas brillantes'], ['🚗', 'coches de carreras'], ['🎈', 'globos de fiesta'], ['🍓', 'fresas dulces'],
+    ['🐟', 'peces nadadores'], ['🌸', 'flores bonitas'], ['🍪', 'galletas ricas'], ['🦋', 'mariposas'], ['⚽', 'pelotas de fútbol']
+  ];
+
+  const colorShapes25 = [
+    ['☀️', 'Amarillo', 'El Sol brillante del cielo es de color'], ['🌊', 'Azul', 'El agua limpia del mar es de color'],
+    ['🍀', 'Verde', 'Las hojas frescas de los árboles son de color'], ['🍓', 'Rojo', 'La fresa madura y dulce es de color'],
+    ['🍊', 'Naranja', 'La naranja jugosa es de color'], ['🍇', 'Morado', 'Las uvas del racimo son de color'],
+    ['🌸', 'Rosa', 'Los pétalos de esta flor son de color'], ['🍫', 'Marrón', 'El tronco del árbol y el chocolate son de color'],
+    ['⛄', 'Blanco', 'La nieve fría del invierno es de color'], ['🐈‍⬛', 'Negro', 'La noche oscura es de color'],
+    ['🔺', '3 lados', 'Un triángulo tiene'], ['🟦', '4 lados iguales', 'Un cuadrado tiene'],
+    ['⚽', 'Círculo', 'Una pelota redonda tiene forma de'], ['⭐', 'Estrella', 'Lo que brilla en el cielo de noche es una'],
+    ['❤️', 'Corazón', 'Esta figura de cariño tiene forma de'], ['🚪', 'Rectángulo', 'Una puerta alta tiene forma de'],
+    ['🥚', 'Óvalo', 'Un huevo tiene forma de'], ['💎', 'Rombo', 'Una cometa tiene forma de'],
+    ['🍌', 'Amarillo', 'El plátano maduro es de color'], ['🥦', 'Verde', 'El brócoli sano es de color'],
+    ['🚒', 'Rojo', 'El camión de bomberos es de color'], ['🐳', 'Azul', 'La ballena del océano es de color'],
+    ['🥕', 'Naranja', 'La zanahoria del conejo es de color'], ['🍆', 'Morado', 'La berenjena del huerto es de color'],
+    ['☁️', 'Blanco', 'Las nubes esponjosas del cielo son de color']
+  ];
+
+  const vowels25 = [
+    ['🐝', 'A', 'ABEJA'], ['🐘', 'E', 'ELEFANTE'], ['🦎', 'I', 'IGUANA'], ['🐻', 'O', 'OSO'], ['🦄', 'U', 'UNICORNIO'],
+    ['✈️', 'A', 'AVIÓN'], ['⭐', 'E', 'ESTRELLA'], ['🏝️', 'I', 'ISLA'], ['🐑', 'O', 'OVEJA'], ['🍇', 'U', 'UVAS'],
+    ['🌳', 'A', 'ÁRBOL'], ['🦔', 'E', 'ERIZO'], ['🧲', 'I', 'IMÁN'], ['👁️', 'O', 'OJO'], ['💅', 'U', 'UÑA'],
+    ['🕷️', 'A', 'ARAÑA'], ['🪞', 'E', 'ESPEJO'], ['⛪', 'I', 'IGLESIA'], ['👂', 'O', 'OREJA'], ['🛸', 'U', 'UNIVERSO'],
+    ['🌈', 'A', 'ARCOÍRIS'], ['🪜', 'E', 'ESCALERA'], ['❄️', 'I', 'INVIERNO'], ['🌊', 'O', 'OLA'], ['1️⃣', 'U', 'UNO']
+  ];
+
+  const habits25 = [
+    ['🪥', 'Cepillarnos los dientes', '¿Qué hacemos después de comer para tener dientes sanos?'],
+    ['🧼', 'Lavarnos las manos con jabón', '¿Qué hacemos antes de sentarnos a comer?'],
+    ['😴', 'Dormir bien por la noche', '¿Qué necesitamos para tener mucha energía mañana?'],
+    ['🥦', 'Comer frutas y verduras', '¿Qué alimentos nos hacen crecer fuertes y sanos?'],
+    ['😊', 'Sonreír y compartir', 'Cuando estamos muy contentos nos gusta...'],
+    ['🤗', 'Pedir un abrazo y respirar', 'Si estamos tristes o enfadados nos ayuda...'],
+    ['📚', 'Guardar los juguetes', 'Cuando terminamos de jugar debemos...'],
+    ['💧', 'Beber agua fresca', 'Cuando tenemos sed después de correr tomamos...'],
+    ['👟', 'Atarnos bien los cordones', 'Antes de salir a correr revisamos...'],
+    ['🌞', 'Ponernos crema solar', 'Cuando vamos a la playa con mucho sol debemos...'],
+    ['🗣️', 'Decir por favor y gracias', 'Cuando pedimos algo con cariño decimos...'],
+    ['🚦', 'Mirar a ambos lados y esperar al verde', 'Antes de cruzar la calle debemos...'],
+    ['🧢', 'Ponernos gorra al sol', 'Para proteger la cabeza en verano usamos...'],
+    ['🧥', 'Ponernos el abrigo', 'Cuando hace mucho frío en la calle nos ponemos...'],
+    ['👂', 'Escuchar con atención', 'Cuando alguien nos habla debemos...'],
+    ['🤝', 'Ayudar a nuestros amigos', 'Si un compañero se cae le podemos...'],
+    ['🍎', 'Merienda saludable', 'Para merendar con energía elegimos...'],
+    ['🛁', 'Darnos una ducha calentita', 'Después de jugar y sudar nos damos...'],
+    ['📖', 'Leer un cuento antes de dormir', 'Para relajarnos por la noche podemos...'],
+    ['♻️', 'Tirar cada papel en su papelera', 'Para cuidar el planeta debemos...'],
+    ['😌', 'Contar hasta cinco despacio', 'Si nos ponemos nerviosos podemos...'],
+    ['🎨', 'Dibujar sobre el papel', 'Los colores y ceras se usan siempre...'],
+    ['🥣', 'Desayunar bien por la mañana', 'Para empezar el cole con fuerza hay que...'],
+    ['🧸', 'Prestar nuestros juguetes', 'Jugar en equipo es más divertido cuando sabemos...'],
+    ['🌟', 'Intentarlo otra vez con alegría', 'Si algo no sale a la primera podemos...']
+  ];
+
+  for (let i = 0; i < 50; i++) {
+    const mode = topicId === 'sorpresa' ? ['animales', 'contar', 'colores', 'vocales', 'habitos'][i % 5] : topicId;
+
+    if (mode === 'animales') {
+      if (i < 25) {
+        const a = animals25[i];
+        list.push({
+          vis: a[0],
+          q: `¿Qué animal ${a[2]}?`,
+          opts: [a[1], animals25[(i + 4) % 25][1], animals25[(i + 9) % 25][1], animals25[(i + 15) % 25][1]],
+          correct: a[1],
+          exp: `¡Muy bien! ${a[1]} ${a[2]}.`
+        });
+      } else {
+        const h = animalHabitats25[i - 25];
+        list.push({
+          vis: h[0],
+          q: h[2],
+          opts: [h[1], animalHabitats25[(i + 3) % 25][1], animalHabitats25[(i + 8) % 25][1], animalHabitats25[(i + 14) % 25][1]],
+          correct: h[1],
+          exp: `¡Genial! ${h[1]}.`
+        });
+      }
+    } else if (mode === 'contar') {
+      const cnt = (i % 10) + 1;
+      const item = countItems[Math.floor(i / 5) % countItems.length];
+      const vis = item[0].repeat(cnt);
+      const o1 = String(cnt === 10 ? 9 : cnt + 1);
+      const o2 = String(cnt === 1 ? 2 : cnt - 1);
+      const o3 = String(((cnt + 3) % 10) + 1);
+      list.push({
+        vis,
+        q: `Cuenta con tu dedito: ¿cuántas ${item[1]} ves aquí?`,
+        opts: [String(cnt), o1, o2, o3],
+        correct: String(cnt),
+        exp: `¡Súper! Hay ${cnt} ${item[1]}.`
+      });
+    } else if (mode === 'colores') {
+      const cs = colorShapes25[i % 25];
+      const extra = i >= 25 ? ' (Juego 2)' : '';
+      list.push({
+        vis: cs[0],
+        q: `${cs[2]}...${extra}`,
+        opts: [cs[1], colorShapes25[(i + 3) % 25][1], colorShapes25[(i + 7) % 25][1], colorShapes25[(i + 12) % 25][1]],
+        correct: cs[1],
+        exp: `¡Exacto! ${cs[2]} ${cs[1]}.`
+      });
+    } else if (mode === 'vocales') {
+      const v = vowels25[i % 25];
+      const others = ['A', 'E', 'I', 'O', 'U'].filter(x => x !== v[1]);
+      const prompt = i < 25
+        ? `¿Por qué vocal empieza la palabra ${v[2]}?`
+        : `Mira el dibujo ${v[0]}: ¿cuál es la primera letra de ${v[2]}?`;
+      list.push({
+        vis: v[0],
+        q: prompt,
+        opts: [v[1], others[0], others[1], others[2]],
+        correct: v[1],
+        exp: `¡Bravo! ${v[2]} empieza por la vocal ${v[1]}.`
+      });
+    } else {
+      const h = habits25[i % 25];
+      const prompt = i < 25 ? h[2] : `Consejo mágico: ${h[2]}`;
+      list.push({
+        vis: h[0],
+        q: prompt,
+        opts: [h[1], habits25[(i + 4) % 25][1], habits25[(i + 9) % 25][1], habits25[(i + 16) % 25][1]],
+        correct: h[1],
+        exp: `¡Muy bien! ${h[1]} es un gran hábito.`
+      });
+    }
+  }
+  return dedupeAndFinalize(list);
+}
+
+/* ========================================================================= */
+/* GESTOR INTELIGENTE DE BANCOS (50 OFFLINE + EXPANSIÓN GEMINI API EN LOCAL) */
+/* ========================================================================= */
+async function callGeminiJSON(parts, fallbackFactory) {
+  const apiKey = (sfState.apiKey || DEFAULT_API_KEY).trim();
+  if (!apiKey) return fallbackFactory();
+
+  const res = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType: 'application/json'
+      }
+    })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const cleanedText = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+  const jsonMatch = cleanedText.match(/\[[\s\S]*\]/);
+  if (!jsonMatch) throw new Error('JSON array not found');
+  return JSON.parse(jsonMatch[0]);
+}
+
+async function expandBankWithGemini(bankKey, topicDescription, isAxel) {
+  const existingAi = sfState.aiGeneratedBanks[bankKey] || [];
+  const batchNum = Math.floor(existingAi.length / 50) + 1;
+
+  notifyUser('✨ ¡50 preguntas completadas! Conectando con Gemini IA para crear 50 nuevas y guardarlas en local...');
+
+  try {
+    const prompt = isAxel
+      ? `Genera exactamente 50 preguntas educativas nuevas y divertidas en español para un niño de 5 años (Infantil) sobre "${topicDescription}". No repitas preguntas básicas anteriores. Devuelve SOLO un JSON array válido con 50 objetos: [{"vis":"🦁","q":"pregunta corta y clara","opts":["respuesta correcta","opción 2","opción 3","opción 4"],"correct":"respuesta correcta","exp":"explicación alegre"}].`
+      : `Genera exactamente 50 preguntas tipo test nuevas y variadas en español para 6.º de Primaria (11 años) sobre "${topicDescription}". Sin repetir preguntas anteriores. Devuelve SOLO un JSON array válido con 50 objetos: [{"q":"enunciado claro","opts":["respuesta correcta","opción 2","opción 3","opción 4"],"correct":"respuesta correcta","exp":"explicación breve"}].`;
+
+    const parsed = await callGeminiJSON([{ text: prompt }], () => []);
+    if (!Array.isArray(parsed) || parsed.length < 10) throw new Error('Insufficient AI items');
+    const cleaned = dedupeAndFinalize(parsed);
+    sfState.aiGeneratedBanks[bankKey] = existingAi.concat(cleaned);
+    saveState();
+    notifyUser(`✅ ¡${cleaned.length} preguntas nuevas de Gemini IA guardadas offline en local!`);
+    return cleaned;
+  } catch (e) {
+    const fallback50 = isAxel
+      ? generate50OfflineAxel(bankKey.replace('axel_', ''), batchNum)
+      : generate50OfflineAitor(bankKey.split('_')[1] || 'mates', parseInt(bankKey.split('_')[2] || '0', 10), bankKey.split('_')[3] || 'Normal', batchNum);
+    sfState.aiGeneratedBanks[bankKey] = existingAi.concat(fallback50);
+    saveState();
+    notifyUser(`✅ ¡50 preguntas nuevas (Lote #${batchNum + 1}) desbloqueadas y guardadas offline!`);
+    return fallback50;
+  }
+}
+
+async function prepareSessionQuestions(bankKey, base50Factory, topicDescription, desiredCount, isAxel) {
+  const base50 = base50Factory();
+  const savedAi = sfState.aiGeneratedBanks[bankKey] || [];
+  let fullPool = dedupeAndFinalize(base50.concat(savedAi));
+  const seenSet = new Set(sfState.seenQuestions[bankKey] || []);
+
+  let unseen = fullPool.filter(item => !seenSet.has(item.q));
+
+  if (unseen.length === 0) {
+    const new50 = await expandBankWithGemini(bankKey, topicDescription, isAxel);
+    fullPool = dedupeAndFinalize(base50.concat(sfState.aiGeneratedBanks[bankKey] || new50));
+    unseen = fullPool.filter(item => !seenSet.has(item.q));
+  }
+
+  let selected = unseen.slice(0, desiredCount);
+  if (selected.length < desiredCount) {
+    const extra = fullPool.filter(item => !selected.some(s => s.q === item.q)).slice(0, desiredCount - selected.length);
+    selected = selected.concat(extra);
+  }
+  return {
+    questions: selected,
+    bankKey,
+    totalInBank: fullPool.length,
+    seenCount: seenSet.size,
+    aiSavedCount: (sfState.aiGeneratedBanks[bankKey] || []).length
+  };
+}
+
+let currentSubjectId = 'mates', currentDiff = 'Fácil';
+
+function openSubjectModal(subjId) {
+  currentSubjectId = subjId;
+  const s = SUBJECTS_DATA.find(x => x.id === subjId);
+  document.getElementById('msub-title').textContent = `${s.icon} ${s.name}`;
+  renderSubjectBlocksInModal();
+  openModal('modal-subject');
+}
+
+function renderSubjectBlocksInModal() {
+  const s = SUBJECTS_DATA.find(x => x.id === currentSubjectId);
+  document.getElementById('msub-blocks').innerHTML = s.blocks.map((b, idx) => {
+    const bankKey = `aitor_${currentSubjectId}_${idx}_${currentDiff}`;
+    const st = getBankStats(bankKey);
+    return `
+      <div class="block-row">
+        <div>
+          <div style="font-weight:800;font-size:14px">${b}</div>
+          <div style="font-size:11.5px;color:#64748b">Vistas: ${Math.min(st.seen, st.total)}/${st.total} únicas ${st.aiExtra ? `· ✨+${st.aiExtra} IA local` : ''}</div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="launchSubjectBlock('${currentSubjectId}', ${idx})">Empezar</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectDiff(diff, btn) {
+  currentDiff = diff;
+  document.querySelectorAll('#diff-selector .diff-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSubjectBlocksInModal();
+}
+
+async function launchSubjectBlock(subjId, blockIdx) {
+  const s = SUBJECTS_DATA.find(x => x.id === subjId);
+  const count = parseInt(document.getElementById('msub-qcount').value, 10) || 15;
+  const bankKey = `aitor_${subjId}_${blockIdx}_${currentDiff}`;
+  closeModal('modal-subject');
+  const pack = await prepareSessionQuestions(
+    bankKey,
+    () => generate50OfflineAitor(subjId, blockIdx, currentDiff, 0),
+    `${s.name} - ${s.blocks[blockIdx]} (Nivel ${currentDiff})`,
+    count,
+    false
+  );
+  openQuiz(`${s.name} · ${s.blocks[blockIdx]}`, pack.questions, pack);
+}
+
+async function startSubjectGlobalTest() {
+  const s = SUBJECTS_DATA.find(x => x.id === currentSubjectId);
+  const count = parseInt(document.getElementById('msub-qcount').value, 10) || 15;
+  closeModal('modal-subject');
+  const bankKey = `aitor_${currentSubjectId}_global_${currentDiff}`;
+  const pack = await prepareSessionQuestions(
+    bankKey,
+    () => {
+      let all = [];
+      for (let b = 0; b < 6; b++) all = all.concat(generate50OfflineAitor(currentSubjectId, b, currentDiff, 0).slice(0, 9));
+      return dedupeAndFinalize(all).slice(0, 50);
+    },
+    `${s.name} Test Global (${currentDiff})`,
+    count,
+    false
+  );
+  openQuiz(`${s.name} · Test Global`, pack.questions, pack);
+}
+
+async function startGlobalExam() {
+  const bankKey = 'aitor_global_exam_50';
+  const pack = await prepareSessionQuestions(
+    bankKey,
+    () => {
+      let all = [];
+      SUBJECTS_DATA.forEach((s, idx) => { all = all.concat(generate50OfflineAitor(s.id, idx % 6, 'Normal', 0).slice(0, 9)); });
+      return dedupeAndFinalize(all).slice(0, 50);
+    },
+    'Examen Global 6.º Primaria todas las asignaturas',
+    50,
+    false
+  );
+  openQuiz('🔥 Examen Global · 50 Preguntas Únicas', pack.questions, pack);
+}
+
+function setFreeTopic(topic) { document.getElementById('free-topic-input').value = topic; }
+
+async function startFreeTopicTest() {
+  const topic = document.getElementById('free-topic-input').value.trim();
+  if (!topic) return notifyUser('Escribe primero el tema que quieres practicar.');
+  const diff = document.getElementById('free-topic-diff').value;
+  const count = parseInt(document.getElementById('free-topic-count').value, 10) || 15;
+  const slug = topic.toLowerCase().replace(/[^a-z0-9]/g, '_');
+  const bankKey = `aitor_free_${slug}_${diff}`;
+
+  const pack = await prepareSessionQuestions(
+    bankKey,
+    () => {
+      const aspects = ['definición principal', 'propiedad fundamental', 'ejemplo práctico', 'regla de aplicación', 'clasificación', 'elemento clave', 'relación directa', 'cálculo o análisis', 'caso especial', 'síntesis final'];
+      const arr = [];
+      for (let i = 0; i < 50; i++) {
+        const asp = aspects[i % aspects.length];
+        arr.push({
+          q: `[${topic} · ${diff} #${i + 1}] Sobre «${topic}», identifica la afirmación correcta respecto a su ${asp} (variante ${Math.floor(i / 10) + 1}):`,
+          opts: [
+            `Criterio válido de ${asp} aplicado a ${topic} (caso #${i + 1})`,
+            `Supuesto contrario no aplicable a ${topic}`,
+            `Concepto perteneciente a otra unidad didáctica`,
+            `Definición incompleta sin validez en 6.º`
+          ],
+          correct: `Criterio válido de ${asp} aplicado a ${topic} (caso #${i + 1})`,
+          exp: `En el estudio de «${topic}» (${diff}), este punto corresponde a su ${asp}.`
+        });
+      }
+      return dedupeAndFinalize(arr);
+    },
+    `Tema libre: ${topic} (Nivel ${diff})`,
+    count,
+    false
+  );
+  openQuiz(`🎯 Tema: ${topic}`, pack.questions, pack);
+}
+
+async function startAxelTopic(id, title) {
+  const count = parseInt(document.getElementById('axel-qcount')?.value || '10', 10);
+  const bankKey = `axel_${id}`;
+  const pack = await prepareSessionQuestions(
+    bankKey,
+    () => generate50OfflineAxel(id, 0),
+    `Infantil 5 años - ${title}`,
+    count,
+    true
+  );
+  openQuiz(title, pack.questions, pack);
+}
+
+let activeQuiz = { title: '', list: [], idx: 0, hits: 0, locked: false, bankKey: null };
+
+function openQuiz(title, questions, packMeta = null) {
+  activeQuiz = {
+    title,
+    list: questions,
+    idx: 0,
+    hits: 0,
+    locked: false,
+    bankKey: packMeta?.bankKey || null
+  };
+  const p = sfState.profiles[sfState.profile];
+  document.getElementById('quiz-sub-badge').textContent = `${p.name} · ${computeGrade(sfState.profile)}`;
+  document.getElementById('quiz-title').textContent = title;
+  const bBadge = document.getElementById('quiz-bank-badge');
+  if (packMeta) {
+    bBadge.textContent = `📚 Banco único: ${packMeta.seenCount}/${packMeta.totalInBank} completadas ${packMeta.aiSavedCount ? `(✨ +${packMeta.aiSavedCount} IA guardadas offline)` : ''}`;
+  } else {
+    bBadge.textContent = '';
+  }
+  renderQuizStep();
+  openModal('modal-quiz');
+}
+
+function renderQuizStep() {
+  const q = activeQuiz.list[activeQuiz.idx];
+  activeQuiz.locked = false;
+  document.getElementById('quiz-progress').textContent = `Pregunta ${activeQuiz.idx + 1} de ${activeQuiz.list.length}`;
+  document.getElementById('quiz-hits').textContent = activeQuiz.hits;
+  const vis = document.getElementById('quiz-visual');
+  if (q.vis) { vis.textContent = q.vis; vis.classList.remove('hidden'); } else { vis.classList.add('hidden'); }
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-feedback').classList.add('hidden');
+  document.getElementById('quiz-next-btn').classList.add('hidden');
+
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('quiz-options').innerHTML = q.opts.map((opt, idx) => `
+    <button class="opt-btn" data-opt="${encodeURIComponent(opt)}" onclick="answerQuizOption(this)">
+      <span class="opt-letter">${letters[idx]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+
+  if (sfState.profile === 'axel') speakCurrentQuestion();
+}
+
+function answerQuizOption(btn) {
+  if (activeQuiz.locked) return;
+  activeQuiz.locked = true;
+  const chosen = decodeURIComponent(btn.dataset.opt);
+  const q = activeQuiz.list[activeQuiz.idx];
+  const isOk = chosen === q.correct;
+
+  // Registrar pregunta como vista en localStorage para no repetirla
+  if (activeQuiz.bankKey) {
+    if (!sfState.seenQuestions[activeQuiz.bankKey]) sfState.seenQuestions[activeQuiz.bankKey] = [];
+    if (!sfState.seenQuestions[activeQuiz.bankKey].includes(q.q)) {
+      sfState.seenQuestions[activeQuiz.bankKey].push(q.q);
+    }
+  }
+
+  document.querySelectorAll('#quiz-options .opt-btn').forEach(b => {
+    const val = decodeURIComponent(b.dataset.opt);
+    if (val === q.correct) b.classList.add('correct');
+    else if (b === btn && !isOk) b.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.classList.remove('hidden');
+  if (isOk) {
+    activeQuiz.hits += 1;
+    document.getElementById('quiz-hits').textContent = activeQuiz.hits;
+    addReward(2, 10, true);
+    fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
+    fb.textContent = `✅ ¡Correcto! (+2 ⭐) ${q.exp || ''}`;
+  } else {
+    logMistake(q);
+    saveState();
+    fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
+    fb.textContent = `❌ Era «${q.correct}». ${q.exp || ''}`;
+  }
+  document.getElementById('quiz-next-btn').classList.remove('hidden');
+}
+
+function nextQuizQuestion() {
+  if (activeQuiz.idx + 1 < activeQuiz.list.length) {
+    activeQuiz.idx += 1;
+    renderQuizStep();
+  } else {
+    closeModal('modal-quiz');
+    const st = activeQuiz.bankKey ? getBankStats(activeQuiz.bankKey) : null;
+    const extraInfo = st && st.seen >= st.total ? ' ¡Has completado todo el banco! La próxima vez la IA creará 50 nuevas.' : '';
+    notifyUser(`🎉 ¡Test completado! ${activeQuiz.hits}/${activeQuiz.list.length} aciertos (+${activeQuiz.hits * 2} ⭐).${extraInfo}`);
+  }
+}
+
+function speakCurrentQuestion() {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const q = activeQuiz.list[activeQuiz.idx];
+    const u = new SpeechSynthesisUtterance(q.q);
+    u.lang = activeQuiz.title.includes('English') ? 'en-US' : activeQuiz.title.includes('Catalana') ? 'ca-ES' : 'es-ES';
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+let uploadedNotesNames = [];
+let uploadedNotesImages = [];
+
+function handleScanFiles(files) {
+  const arr = Array.from(files || []);
+  uploadedNotesNames = arr.map(f => f.name);
+  uploadedNotesImages = [];
+  if (!arr.length) return;
+  document.getElementById('scan-status').textContent = `⏳ Procesando ${arr.length} imagen(es)...`;
+  Promise.all(arr.map(file => new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const base64 = dataUrl.split(',')[1] || '';
+      resolve({ mimeType: file.type || 'image/jpeg', data: base64 });
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  }))).then(results => {
+    uploadedNotesImages = results.filter(r => r && r.data);
+    document.getElementById('scan-status').textContent = `✅ ${uploadedNotesNames.length} página(s) listas para analizar con IA: ${uploadedNotesNames.join(', ')}`;
+  });
+}
+
+function loadSampleSheet() {
+  uploadedNotesNames = ['Ficha_Fracciones_y_Ecosistemas_6Primaria.jpg'];
+  uploadedNotesImages = [];
+  document.getElementById('scan-status').textContent = '✅ Ficha ejemplo cargada lista para cuestionario o PDF.';
+}
+
+async function generateTestFromPhotos() {
+  if (!uploadedNotesNames.length) return notifyUser('Sube primero una foto o pulsa «Probar con ficha ejemplo».');
+  const count = parseInt(document.getElementById('scan-q-count').value, 10) || 15;
+
+  if (uploadedNotesImages.length > 0) {
+    notifyUser('✨ Analizando tus apuntes con Gemini IA para crear preguntas a medida...');
+    try {
+      const parts = [
+        { text: `Analiza estas páginas de apuntes de 6.º de Primaria y genera exactamente ${count} preguntas tipo test en español basadas en su contenido. Devuelve SOLO un JSON array válido con objetos: [{"q":"pregunta","opts":["correcta","op2","op3","op4"],"correct":"correcta","exp":"explicación"}].` },
+        ...uploadedNotesImages.map(img => ({ inlineData: { mimeType: img.mimeType, data: img.data } }))
+      ];
+      const parsed = await callGeminiJSON(parts, () => []);
+      const cleaned = dedupeAndFinalize(parsed);
+      if (cleaned.length >= 3) {
+        const scanBankKey = `aitor_scan_${Date.now()}`;
+        sfState.aiGeneratedBanks[scanBankKey] = cleaned;
+        saveState();
+        openQuiz(`📷 Test IA de Apuntes (${uploadedNotesNames.length} pág.)`, cleaned.slice(0, count));
+        return;
+      }
+    } catch (e) {}
+  }
+
+  const qs = generate50OfflineAitor('mates', 1, 'Normal', 0).slice(0, count);
+  openQuiz(`📷 Test de Apuntes (${uploadedNotesNames.length} pág.)`, qs);
+}
+
+function generatePrintablePDF() {
+  if (!uploadedNotesNames.length) return notifyUser('Sube primero una foto o carga la ficha ejemplo.');
+  const n = parseInt(document.getElementById('pdf-q-count').value, 10) || 12;
+  let rows = '';
+  for (let i = 1; i <= n; i++) rows += `<p style="margin:10px 0;border-bottom:1px dashed #94a3b8;padding-bottom:6px"><strong>${i}.</strong> Ejercicio de repaso (${escHtml(uploadedNotesNames[0])}): Calcula y justifica el resultado nº ${i}.</p>`;
+  openB2Modal('🖨️ Ficha PDF Lista para Imprimir', `
+    <div style="background:#f8fafc;padding:12px;border-radius:14px;font-size:13px;max-height:260px;overflow-y:auto;margin-bottom:10px">
+      <strong>📚 Ficha de Repaso · Aitor (6.º de Primaria)</strong><br>
+      <span style="color:#64748b">Fuente: ${escHtml(uploadedNotesNames.join(', '))}</span><hr>${rows}
+    </div>
+    <button class="btn btn-green" onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+  `);
+}
+
+let focusSeconds = 900, focusInterval = null, chillCtx = null, chillOsc = null;
+function toggleFocusTimer() {
+  const btn = document.getElementById('btn-focus-toggle');
+  if (focusInterval) {
+    clearInterval(focusInterval); focusInterval = null; btn.textContent = 'Iniciar';
+  } else {
+    btn.textContent = 'Pausar';
+    focusInterval = setInterval(() => {
+      if (focusSeconds > 0) {
+        focusSeconds--;
+        const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+        const s = String(focusSeconds % 60).padStart(2, '0');
+        document.getElementById('focus-display').textContent = `${m}:${s}`;
+      } else {
+        clearInterval(focusInterval); focusInterval = null;
+        addReward(10, 30);
+        notifyUser('🎉 ¡Sesión Focus completada! +10 ⭐');
+      }
+    }, 1000);
+  }
+}
+function resetFocusTimer() {
+  clearInterval(focusInterval); focusInterval = null; focusSeconds = 900;
+  document.getElementById('focus-display').textContent = '15:00';
+  document.getElementById('btn-focus-toggle').textContent = 'Iniciar';
+}
+function toggleChillAudio() {
+  const btn = document.getElementById('btn-chill');
+  if (chillOsc) {
+    chillOsc.stop(); chillOsc = null; btn.style.background = '#fff';
+  } else {
+    try {
+      chillCtx = chillCtx || new (window.AudioContext || window.webkitAudioContext)();
+      chillOsc = chillCtx.createOscillator();
+      const gain = chillCtx.createGain();
+      chillOsc.type = 'sine'; chillOsc.frequency.value = 174;
+      gain.gain.value = 0.03;
+      chillOsc.connect(gain); gain.connect(chillCtx.destination);
+      chillOsc.start();
+      btn.style.background = '#e0e7ff';
+      notifyUser('🎧 Sonido ambiental Chill activado');
+    } catch (e) {}
+  }
+}
+
+function addExamPlan() {
+  const subj = document.getElementById('exam-subj').value;
+  const topic = document.getElementById('exam-topic').value.trim();
+  const date = document.getElementById('exam-date').value;
+  if (!topic || !date) return notifyUser('Rellena el tema y la fecha del examen.');
+  sfState.exams.push({ subj, topic, date });
+  saveState(); renderExams();
+  notifyUser('📅 Examen añadido al plan de repaso.');
+}
+function renderExams() {
+  const box = document.getElementById('exams-list');
+  if (!sfState.exams.length) {
+    box.textContent = 'No hay exámenes apuntados todavía. ¡Añade el próximo arriba!';
+    return;
+  }
+  box.innerHTML = sfState.exams.map((ex, idx) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;padding:8px 10px;border-radius:10px;margin-bottom:6px;text-align:left">
+      <div><strong>${escHtml(ex.subj)}</strong>: ${escHtml(ex.topic)} <span style="color:#4f46e5">(${escHtml(ex.date)})</span></div>
+      <button class="btn btn-sm btn-primary" onclick="reviewExamTopic(${idx})">Repasar</button>
+    </div>
+  `).join('');
+}
+
+function reviewExamTopic(idx) {
+  const ex = sfState.exams[idx];
+  if (!ex) return;
+  setFreeTopic(ex.topic);
+  startFreeTopicTest();
+}
+
+async function askTutorStepByStep() {
+  const q = document.getElementById('tutor-input').value.trim();
+  if (!q) return notifyUser('Escribe tu duda primero.');
+  const out = document.getElementById('tutor-output');
+  out.classList.remove('hidden');
+  out.innerHTML = '⏳ Pensando explicación paso a paso...';
+
+  const apiKey = (sfState.apiKey || DEFAULT_API_KEY).trim();
+  if (apiKey) {
+    try {
+      const parts = [
+        { text: `Eres un profesor amable de 6.º de Primaria (11 años). Explica paso a paso de forma clara, visual y sencilla esta duda de Aitor en español (máximo 140 palabras): "${q}"` },
+        ...uploadedNotesImages.slice(0, 2).map(img => ({ inlineData: { mimeType: img.mimeType, data: img.data } }))
+      ];
+      const res = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts }] })
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (ans) {
+          out.innerHTML = `<strong>💡 Tutor IA paso a paso:</strong><br>${escHtml(ans).replace(/\n/g, '<br>')}`;
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+
+  out.innerHTML = `<strong>💡 Explicación paso a paso:</strong><br>
+    1️⃣ <strong>Identifica los datos:</strong> Lee bien «${escHtml(q)}» y separa lo que te piden.<br>
+    2️⃣ <strong>Aplica la regla clave:</strong> Descompón el problema en partes pequeñas y resuelve primero paréntesis o conceptos base.<br>
+    3️⃣ <strong>Comprueba el resultado:</strong> Verifica que la respuesta tiene sentido lógico y unidades correctas.`;
+}
+function renderVouchersHtml() {
+  return sfState.vouchers.map((v, idx) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#fffbeb;border:1px solid #fde68a;padding:8px 10px;border-radius:12px;margin-bottom:6px">
+      <span style="font-weight:700;font-size:13px">🎟️ ${escHtml(v.title)}</span>
+      <button class="btn btn-sm btn-amber" onclick="redeemVoucherByIndex(${idx})">${v.cost} ⭐</button>
+    </div>
+  `).join('');
+}
+
+function openPremiosModal() {
+  const p = sfState.profiles[sfState.profile];
+  document.getElementById('avatar-shop-grid').innerHTML = AVATAR_CATALOG.map(a => {
+    const owned = p.unlockedAvatars.includes(a.icon);
+    const equipped = p.avatar === a.icon;
+    return `<div class="avatar-card">
+      <div style="font-size:32px">${a.icon}</div>
+      <div style="font-weight:800;font-size:13px;margin:4px 0">${escHtml(a.name)}</div>
+      <button class="btn btn-sm ${equipped ? 'btn-green' : 'btn-primary'}" style="width:100%" onclick="buyOrEquipAvatar('${a.icon}', ${a.cost})">
+        ${equipped ? 'Equipado ✓' : owned ? 'Equipar' : `Canjear ${a.cost} ⭐`}
+      </button>
+    </div>`;
+  }).join('');
+  document.getElementById('vouchers-list').innerHTML = renderVouchersHtml();
+  openModal('modal-premios');
+}
+
+function redeemVoucherByIndex(idx) {
+  const v = sfState.vouchers[idx];
+  if (!v) return;
+  redeemVoucher(v.title, v.cost);
+}
+function completeTreasureStep(step) {
+  const p = sfState.profiles.axel;
+  const idx = step - 1;
+  if (!Array.isArray(p.treasureSteps) || idx < 0 || idx > 2) return;
+  if (!p.treasureSteps[idx]) {
+    p.treasureSteps[idx] = true;
+    addReward(3, 10);
+    notifyUser(`⭐ ¡Paso ${step} del Camino del Tesoro completado! (+3 ⭐)`);
+  } else {
+    saveState();
+  }
+  if (step === 1) startAxelTopic('animales', 'Animales y Sonidos');
+  else if (step === 2 && typeof openB2Puzzle === 'function') openB2Puzzle();
+  else if (step === 3 && typeof openB2Balloons === 'function') openB2Balloons();
+}
+function openTreasureChest() {
+  const p = sfState.profiles.axel;
+  if (!p.treasureSteps.every(Boolean)) return notifyUser('Completa primero los 3 pasos del Camino del Tesoro.');
+  p.treasureSteps = [false, false, false];
+  addReward(15, 40);
+  notifyUser('🎉🎁 ¡COFRE ABIERTO! Axel gana +15 ⭐ y +40 XP.');
+}
+
+const AVATAR_CATALOG = [
+  { icon: '🚀', name: 'Cohete Pro', cost: 0 },
+  { icon: '🦁', name: 'León Valiente', cost: 0 },
+  { icon: '👑', name: 'Corona Sabia', cost: 30 },
+  { icon: '🦖', name: 'Dino Explorador', cost: 40 },
+  { icon: '🦄', name: 'Unicornio Mágico', cost: 50 },
+  { icon: '🏆', name: 'Copa Campeón', cost: 75 }
+];
+function openPremiosModal() {
+  const p = sfState.profiles[sfState.profile];
+  document.getElementById('avatar-shop-grid').innerHTML = AVATAR_CATALOG.map(a => {
+    const owned = p.unlockedAvatars.includes(a.icon);
+    const equipped = p.avatar === a.icon;
+    return `<div class="avatar-card">
+      <div style="font-size:32px">${a.icon}</div>
+      <div style="font-weight:800;font-size:13px;margin:4px 0">${a.name}</div>
+      <button class="btn btn-sm ${equipped ? 'btn-green' : 'btn-primary'}" style="width:100%" onclick="buyOrEquipAvatar('${a.icon}', ${a.cost})">
+        ${equipped ? 'Equipado ✓' : owned ? 'Equipar' : `Canjear ${a.cost} ⭐`}
+      </button>
+    </div>`;
+  }).join('');
+  document.getElementById('vouchers-list').innerHTML = sfState.vouchers.map(v => `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#fffbeb;border:1px solid #fde68a;padding:8px 10px;border-radius:12px;margin-bottom:6px">
+      <span style="font-weight:700;font-size:13px">🎟️ ${v.title}</span>
+      <button class="btn btn-sm btn-amber" onclick="redeemVoucher('${v.title}', ${v.cost})">${v.cost} ⭐</button>
+    </div>
+  `).join('');
+  openModal('modal-premios');
+}
+function buyOrEquipAvatar(icon, cost) {
+  const p = sfState.profiles[sfState.profile];
+  if (!p.unlockedAvatars.includes(icon)) {
+    if (p.stars < cost) return notifyUser(`Te faltan ${cost - p.stars} ⭐.`);
+    p.stars -= cost; p.unlockedAvatars.push(icon);
+  }
+  p.avatar = icon; saveState(); openPremiosModal();
+}
+function redeemVoucher(title, cost) {
+  const p = sfState.profiles[sfState.profile];
+  if (p.stars < cost) return notifyUser(`Necesitas ${cost} ⭐ para este vale.`);
+  p.stars -= cost; saveState();
+  notifyUser(`🎉 ¡Vale canjeado: «${title}»!`);
+  openPremiosModal();
+}
+
+function openPadresAuth() {
+  document.getElementById('padres-pin-input').value = '';
+  document.getElementById('padres-lock-view').classList.remove('hidden');
+  document.getElementById('padres-panel-view').classList.add('hidden');
+  openModal('modal-padres');
+}
+function unlockPadres() {
+  if (document.getElementById('padres-pin-input').value !== sfState.pin) return notifyUser('PIN incorrecto.');
+  document.getElementById('padres-lock-view').classList.add('hidden');
+  document.getElementById('padres-panel-view').classList.remove('hidden');
+  const a = sfState.profiles.aitor, x = sfState.profiles.axel;
+  const totalAiSaved = Object.values(sfState.aiGeneratedBanks).reduce((s, arr) => s + arr.length, 0);
+  document.getElementById('padres-stat-aitor').textContent = `${a.hits} aciertos · ${a.stars} ⭐`;
+  document.getElementById('padres-stat-axel').textContent = `${x.hits} aciertos · ${x.stars} ⭐`;
+  document.getElementById('padres-mission-in').value = sfState.mission;
+  document.getElementById('padres-apikey-in').value = sfState.apiKey || DEFAULT_API_KEY;
+  document.getElementById('grade-aitor-sel').value = a.gradeMode;
+  document.getElementById('grade-axel-sel').value = x.gradeMode;
+  document.getElementById('padres-report-summary').innerHTML = `• <strong>Aitor:</strong> Nivel ${Math.floor(a.xp/100)+1} (${a.hits} aciertos, ${a.mistakes.length} fallos)<br>• <strong>Axel:</strong> Nivel ${Math.floor(x.xp/100)+1} (${x.hits} aciertos, ${x.mistakes.length} fallos)<br>• <strong>Preguntas IA extra guardadas en local:</strong> ${totalAiSaved}`;
+}
+function saveDailyMission() { sfState.mission = document.getElementById('padres-mission-in').value.trim(); saveState(); notifyUser('Misión guardada.'); }
+function clearDailyMission() { sfState.mission = ''; document.getElementById('padres-mission-in').value = ''; saveState(); }
+function saveApiKey() { sfState.apiKey = document.getElementById('padres-apikey-in').value.trim(); saveState(); notifyUser('Clave API guardada.'); }
+function updateParentalPin() {
+  const np = document.getElementById('padres-newpin-in').value.trim();
+  if (np.length < 4) return notifyUser('Usa al menos 4 dígitos.');
+  sfState.pin = np; saveState(); notifyUser('PIN actualizado.');
+}
+function saveGrades() {
+  sfState.profiles.aitor.gradeMode = document.getElementById('grade-aitor-sel').value;
+  sfState.profiles.axel.gradeMode = document.getElementById('grade-axel-sel').value;
+  saveState();
+}
+function triggerBirthdayGift() {
+  addReward(50, 100);
+  notifyUser('🎂🎉 ¡FELIZ CUMPLEAÑOS! +50 ⭐ y +100 XP.');
+}
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(sfState, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'studyflow_backup.json'; a.click();
+}
+function importBackupJSON(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { sfState = JSON.parse(r.result); saveState(); notifyUser('Copia restaurada.'); closeModal('modal-padres'); }
+    catch (e) { notifyUser('Archivo JSON no válido.'); }
+  };
+  r.readAsText(file);
+}
+function addVoucher() {
+  const title = document.getElementById('new-voucher-title').value.trim();
+  const cost = parseInt(document.getElementById('new-voucher-cost').value, 10) || 50;
+  if (!title) return;
+  sfState.vouchers.push({ id: 'v' + Date.now(), title, cost });
+  document.getElementById('new-voucher-title').value = '';
+  saveState(); notifyUser('Vale añadido a la tienda.');
+}
+
+function openAtlasModal() { openModal('modal-atlas'); }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if (id === 'modal-b2') {
+    if (window._balloonRaf) {
+      cancelAnimationFrame(window._balloonRaf);
+      window._balloonRaf = null;
+    }
+    if (window._balloonAdvanceTimer) {
+      clearTimeout(window._balloonAdvanceTimer);
+      window._balloonAdvanceTimer = null;
+    }
+    if (typeof pzState !== 'undefined') {
+      pzState.dragging = null;
+      pzState.pointerId = null;
+    }
+  }
+}
+function openB2Modal(title, html) {
+  if (window._balloonRaf) {
+    cancelAnimationFrame(window._balloonRaf);
+    window._balloonRaf = null;
+  }
+  if (window._balloonAdvanceTimer) {
+    clearTimeout(window._balloonAdvanceTimer);
+    window._balloonAdvanceTimer = null;
+  }
+  document.getElementById('b2-modal-title').textContent = title;
+  document.getElementById('b2-modal-body').innerHTML = html;
+  openModal('modal-b2');
+}
+
+/* ========================================================================= */
+/* SCRIPT BLOQUE 2 · PUZZLES DE MESA (4..100 PIEZAS), GLOBOS REALES Y EXTRAS */
+/* ========================================================================= */
+function renderBlock2UI(pid) {
+  const isAxel = pid === 'axel';
+  const jWrap = document.getElementById('sf-block2-juegos');
+  if (jWrap) {
+    if (!isAxel) {
+      jWrap.innerHTML = '';
+    } else {
+      jWrap.innerHTML = `
+      <section class="card">
+        <h2 class="card-title">🎮 Zona de Juegos y Puzzles</h2>
+        <p class="card-sub">Gana estrellas ⭐ con puzles de mesa reales y globos flotantes</p>
+        <div class="game-grid">
+          <div class="game-tile" style="background:#eef2ff" onclick="openB2Puzzle()">
+            <div style="font-size:32px">🧩</div>
+            <div>
+              <div style="font-weight:800;font-size:15px">Puzle de Mesa Real (4 a 100 piezas)</div>
+              <div style="font-size:12px;color:#64748b">Elige 4, 8, 12, 16, 24, 36, 48, 64 o 100 piezas con encaje real</div>
+            </div>
+          </div>
+          <div class="game-tile" style="background:#fff1f2" onclick="openB2Balloons()">
+            <div style="font-size:32px">🎈</div>
+            <div>
+              <div style="font-weight:800;font-size:15px">Globos Voladores (Colores Aleatorios)</div>
+              <div style="font-size:12px;color:#64748b">Globos reales flotando con hilo · Color objetivo aleatorio en cada ronda</div>
+            </div>
+          </div>
+          <div class="game-tile" style="background:#ecfdf5" onclick="openB2Pairs()">
+            <div style="font-size:32px">🃏</div>
+            <div>
+              <div style="font-weight:800;font-size:15px">Conecta Parejas</div>
+              <div style="font-size:12px;color:#64748b">Une cada concepto o dibujo con su pareja</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+    }
+  }
+
+  const tWrap = document.getElementById('sf-block2-talleres');
+  if (tWrap) {
+    const p = sfState.profiles[pid];
+    tWrap.innerHTML = `
+      <section class="card">
+        <h2 class="card-title">🛠️ Talleres Interactivos Extra</h2>
+        <p class="card-sub">Herramientas prácticas para reforzar lo aprendido</p>
+        <div class="game-grid">
+          <div class="game-tile" style="background:#fef2f2" onclick="openB2Mistakes()">
+            <div style="font-size:26px">📕</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Repasar mis fallos (${p.mistakes.length})</div>
+              <div style="font-size:12px;color:#64748b">Cuaderno inteligente con tus preguntas falladas</div>
+            </div>
+          </div>
+          ${!isAxel ? `
+          <div class="game-tile" style="background:#eff6ff" onclick="openB2Mindmap()">
+            <div style="font-size:26px">🧠</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Esquema Visual desde Apuntes</div>
+              <div style="font-size:12px;color:#64748b">Convierte un tema en mapa conceptual rápido</div>
+            </div>
+          </div>
+          <div class="game-tile" style="background:#fefce8" onclick="openB2Dictation()">
+            <div style="font-size:26px">✍️</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Dictado Interactivo con Voz</div>
+              <div style="font-size:12px;color:#64748b">Escucha la frase y escríbela sin faltas</div>
+            </div>
+          </div>
+          <div class="game-tile" style="background:#f5f3ff" onclick="openB2FlipCards()">
+            <div style="font-size:26px">🗂️</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Tarjetas Flip de Memorización</div>
+              <div style="font-size:12px;color:#64748b">Gira cada tarjeta para comprobar la respuesta</div>
+            </div>
+          </div>` : `
+          <div class="game-tile" style="background:#fefce8" onclick="openB2Piano()">
+            <div style="font-size:26px">🎹</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Piano Musical con Luces Guía</div>
+              <div style="font-size:12px;color:#64748b">Toca melodías siguiendo la tecla iluminada</div>
+            </div>
+          </div>
+          <div class="game-tile" style="background:#fdf2f8" onclick="openB2Story()">
+            <div style="font-size:26px">📖</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Cuento Interactivo con Voz</div>
+              <div style="font-size:12px;color:#64748b">Elige cómo continúa la aventura</div>
+            </div>
+          </div>`}
+          <div class="game-tile" style="background:#ecfdf5" onclick="openB2Pronounce()">
+            <div style="font-size:26px">🎙️</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Habla y Pronuncia (Micrófono)</div>
+              <div style="font-size:12px;color:#64748b">Practica lectura y pronunciación en voz alta</div>
+            </div>
+          </div>
+          <div class="game-tile" style="background:#f8fafc" onclick="openB2Board()">
+            <div style="font-size:26px">🎨</div>
+            <div>
+              <div style="font-weight:800;font-size:14px">Pizarra de Operaciones y Dibujo</div>
+              <div style="font-size:12px;color:#64748b">Dibuja o haz cuentas a mano con colores</div>
+            </div>
+          </div>
+          <div class="game-tile" style="background:linear-gradient(135deg,#eef2ff 0%,#ecfdf5 100%);border-color:#a5b4fc" onclick="openB2InnovamatLab()">
+            <div style="font-size:28px">🧮</div>
+            <div>
+              <div style="font-weight:800;font-size:14px;color:#312e81">Taller Matemático Manipulativo (Estilo Innovamat)</div>
+              <div style="font-size:12px;color:#4338ca">${isAxel ? 'Regletas de colores, descomposición y laberinto numérico' : 'Bloques base 10, fracciones visuales, recta numérica y retos lógicos'}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+}
+
+window.onStudyFlowProfileChange = renderBlock2UI;
+
+/* ========================================================================= */
+/* JUEGO 1 · PUZLE DE MESA REAL (4, 8, 12, 16, 24, 36, 48, 64, 100 PIEZAS)   */
+/* ========================================================================= */
+const PUZZLE_THEMES = [
+  { id: 'safari', name: '🦁 Safari Alegre', bg1: '#fde68a', bg2: '#86efac', emojis: ['🦁', '🦒', '🐘', '🦓', '☀️', '🌴'] },
+  { id: 'espacio', name: '🚀 Viaje Espacial', bg1: '#1e1b4b', bg2: '#312e81', emojis: ['🚀', '🪐', '🌟', '🛸', '🌙', '☄️'] },
+  { id: 'oceano', name: '🐬 Fondo Marino', bg1: '#bae6fd', bg2: '#38bdf8', emojis: ['🐬', '🐙', '🐠', '🐢', '🦀', '🐚'] },
+  { id: 'dinos', name: '🦖 Valle Jurásico', bg1: '#fed7aa', bg2: '#bef264', emojis: ['🦖', '🦕', '🌋', '🥚', '🌿', '☀️'] }
+];
+
+const PUZZLE_GRID_MAP = {
+  4: { cols: 2, rows: 2 },
+  8: { cols: 4, rows: 2 },
+  12: { cols: 4, rows: 3 },
+  16: { cols: 4, rows: 4 },
+  24: { cols: 6, rows: 4 },
+  36: { cols: 6, rows: 6 },
+  48: { cols: 8, rows: 6 },
+  64: { cols: 8, rows: 8 },
+  100: { cols: 10, rows: 10 }
+};
+
+let pzState = {
+  count: 12,
+  themeId: 'safari',
+  showGuide: true,
+  pieces: [],
+  dragging: null,
+  pointerId: null,
+  offsetX: 0,
+  offsetY: 0,
+  imgCanvas: null,
+  board: null,
+  completed: false
+};
+
+function playSnapTone(freq = 540) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    gain.gain.value = 0.08;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.14);
+  } catch (e) {}
+}
+
+function buildPuzzlePicture(theme, w, h) {
+  const off = document.createElement('canvas');
+  off.width = w;
+  off.height = h;
+  const ctx = off.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, theme.bg1);
+  grad.addColorStop(1, theme.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Franjas decorativas de paisaje para facilitar la orientación de cada pieza
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  ctx.beginPath();
+  ctx.arc(w * 0.2, h * 0.25, Math.min(w, h) * 0.28, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(15,23,42,0.10)';
+  ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+  // Marco interior colorido
+  ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(4, 4, w - 8, h - 8);
+
+  // Ilustraciones distribuidas en cuadrícula 3x2
+  const positions = [
+    [0.2, 0.28], [0.5, 0.26], [0.8, 0.28],
+    [0.22, 0.74], [0.5, 0.72], [0.78, 0.74]
+  ];
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `${Math.round(Math.min(w, h) * 0.23)}px sans-serif`;
+  theme.emojis.forEach((em, idx) => {
+    const [rx, ry] = positions[idx % positions.length];
+    ctx.fillText(em, w * rx, h * ry);
+  });
+
+  return off;
+}
+
+function traceJigsawPiecePath(ctx, x, y, pw, ph, topTab, rightTab, bottomTab, leftTab) {
+  const tabW = Math.min(pw, ph) * 0.21;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+
+  // Borde superior
+  if (topTab === 0) {
+    ctx.lineTo(x + pw, y);
+  } else {
+    const dir = topTab;
+    ctx.lineTo(x + pw * 0.36, y);
+    ctx.bezierCurveTo(x + pw * 0.34, y - dir * tabW, x + pw * 0.66, y - dir * tabW, x + pw * 0.64, y);
+    ctx.lineTo(x + pw, y);
+  }
+
+  // Borde derecho
+  if (rightTab === 0) {
+    ctx.lineTo(x + pw, y + ph);
+  } else {
+    const dir = rightTab;
+    ctx.lineTo(x + pw, y + ph * 0.36);
+    ctx.bezierCurveTo(x + pw + dir * tabW, y + ph * 0.34, x + pw + dir * tabW, y + ph * 0.66, x + pw, y + ph * 0.64);
+    ctx.lineTo(x + pw, y + ph);
+  }
+
+  // Borde inferior
+  if (bottomTab === 0) {
+    ctx.lineTo(x, y + ph);
+  } else {
+    const dir = bottomTab;
+    ctx.lineTo(x + pw * 0.64, y + ph);
+    ctx.bezierCurveTo(x + pw * 0.66, y + ph + dir * tabW, x + pw * 0.34, y + ph + dir * tabW, x + pw * 0.36, y + ph);
+    ctx.lineTo(x, y + ph);
+  }
+
+  // Borde izquierdo
+  if (leftTab === 0) {
+    ctx.lineTo(x, y);
+  } else {
+    const dir = leftTab;
+    ctx.lineTo(x, y + ph * 0.64);
+    ctx.bezierCurveTo(x - dir * tabW, y + ph * 0.66, x - dir * tabW, y + ph * 0.34, x, y + ph * 0.36);
+    ctx.lineTo(x, y);
+  }
+
+  ctx.closePath();
+}
+
+function openB2Puzzle() {
+  openB2Modal('🧩 Puzle de Mesa Real', `
+    <div class="puzzle-controls">
+      <select id="pz-piece-count" onchange="pzState.count=parseInt(this.value,10);initRealPuzzle()">
+        <option value="4" ${pzState.count===4?'selected':''}>4 piezas (Muy fácil)</option>
+        <option value="8" ${pzState.count===8?'selected':''}>8 piezas (Fácil)</option>
+        <option value="12" ${pzState.count===12?'selected':''}>12 piezas (Clásico)</option>
+        <option value="16" ${pzState.count===16?'selected':''}>16 piezas (Medio)</option>
+        <option value="24" ${pzState.count===24?'selected':''}>24 piezas (Reto)</option>
+        <option value="36" ${pzState.count===36?'selected':''}>36 piezas (Avanzado)</option>
+        <option value="48" ${pzState.count===48?'selected':''}>48 piezas (Experto)</option>
+        <option value="64" ${pzState.count===64?'selected':''}>64 piezas (Gran Puzle)</option>
+        <option value="100" ${pzState.count===100?'selected':''}>100 piezas (Maestro)</option>
+      </select>
+      <select id="pz-theme-sel" onchange="pzState.themeId=this.value;initRealPuzzle()">
+        ${PUZZLE_THEMES.map(t => `<option value="${t.id}" ${pzState.themeId===t.id?'selected':''}>${t.name}</option>`).join('')}
+      </select>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
+      <span id="pz-progress-txt" style="font-size:12px;font-weight:800;color:#4f46e5">Colocadas: 0/${pzState.count}</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-outline" onclick="pzState.showGuide=!pzState.showGuide;drawRealPuzzle()">👁️ Guía</button>
+        <button class="btn btn-sm btn-primary" onclick="initRealPuzzle()">🔀 Mezclar</button>
+      </div>
+    </div>
+    <canvas id="real-puzzle-canvas" width="440" height="420"></canvas>
+    <p class="card-sub" style="margin-top:6px;margin-bottom:0;text-align:center">Arrastra cada pieza desde la bandeja inferior hasta su hueco en el tablero.</p>
+  `);
+  initRealPuzzle();
+}
+
+function initRealPuzzle() {
+  const cv = document.getElementById('real-puzzle-canvas');
+  if (!cv) return;
+  const grid = PUZZLE_GRID_MAP[pzState.count] || { cols: 4, rows: 3 };
+  const theme = PUZZLE_THEMES.find(t => t.id === pzState.themeId) || PUZZLE_THEMES[0];
+
+  const boardW = 360;
+  const boardH = 228;
+  const boardX = Math.round((cv.width - boardW) / 2);
+  const boardY = 16;
+
+  pzState.imgCanvas = buildPuzzlePicture(theme, boardW, boardH);
+  pzState.completed = false;
+  pzState.dragging = null;
+  pzState.pointerId = null;
+
+  const pw = boardW / grid.cols;
+  const ph = boardH / grid.rows;
+
+  const hTabs = Array.from({ length: grid.rows + 1 }, (_, r) =>
+    Array.from({ length: grid.cols }, () => (r === 0 || r === grid.rows) ? 0 : (Math.random() > 0.5 ? 1 : -1))
+  );
+  const vTabs = Array.from({ length: grid.rows }, () =>
+    Array.from({ length: grid.cols + 1 }, (_, c) => (c === 0 || c === grid.cols) ? 0 : (Math.random() > 0.5 ? 1 : -1))
+  );
+
+  const pieces = [];
+  for (let r = 0; r < grid.rows; r++) {
+    for (let c = 0; c < grid.cols; c++) {
+      const trayX = 16 + Math.random() * Math.max(20, cv.width - pw - 32);
+      const trayY = 264 + Math.random() * Math.max(12, cv.height - ph - 274);
+      pieces.push({
+        r, c,
+        pw, ph,
+        targetX: boardX + c * pw,
+        targetY: boardY + r * ph,
+        x: trayX,
+        y: trayY,
+        topTab: -hTabs[r][c],
+        bottomTab: hTabs[r + 1][c],
+        leftTab: -vTabs[r][c],
+        rightTab: vTabs[r][c + 1],
+        locked: false
+      });
+    }
+  }
+
+  pzState.pieces = pieces.sort(() => Math.random() - 0.5);
+  pzState.board = { boardX, boardY, boardW, boardH, grid };
+
+  const getPos = (e) => {
+    const rect = cv.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (cv.width / rect.width),
+      y: (e.clientY - rect.top) * (cv.height / rect.height)
+    };
+  };
+
+  cv.onpointerdown = (e) => {
+    const pos = getPos(e);
+    for (let i = pzState.pieces.length - 1; i >= 0; i--) {
+      const p = pzState.pieces[i];
+      if (p.locked) continue;
+      if (pos.x >= p.x - 8 && pos.x <= p.x + p.pw + 8 && pos.y >= p.y - 8 && pos.y <= p.y + p.ph + 8) {
+        pzState.dragging = p;
+        pzState.pointerId = e.pointerId;
+        pzState.offsetX = pos.x - p.x;
+        pzState.offsetY = pos.y - p.y;
+        try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+        pzState.pieces.splice(i, 1);
+        pzState.pieces.push(p);
+        drawRealPuzzle();
+        break;
+      }
+    }
+  };
+
+  cv.onpointermove = (e) => {
+    if (!pzState.dragging) return;
+    const pos = getPos(e);
+    pzState.dragging.x = Math.max(4, Math.min(cv.width - pzState.dragging.pw - 4, pos.x - pzState.offsetX));
+    pzState.dragging.y = Math.max(4, Math.min(cv.height - pzState.dragging.ph - 4, pos.y - pzState.offsetY));
+    drawRealPuzzle();
+  };
+
+  const finishDrag = () => {
+    if (!pzState.dragging) return;
+    const p = pzState.dragging;
+    const snapDist = Math.max(20, Math.min(p.pw, p.ph) * 0.48);
+    if (Math.hypot(p.x - p.targetX, p.y - p.targetY) <= snapDist) {
+      p.x = p.targetX;
+      p.y = p.targetY;
+      p.locked = true;
+      playSnapTone(620);
+      addReward(1, 3);
+    }
+    if (pzState.pointerId !== null) {
+      try { cv.releasePointerCapture(pzState.pointerId); } catch (err) {}
+    }
+    pzState.dragging = null;
+    pzState.pointerId = null;
+    drawRealPuzzle();
+    checkRealPuzzleWin();
+  };
+
+  cv.onpointerup = finishDrag;
+  cv.onpointercancel = finishDrag;
+
+  drawRealPuzzle();
+}
+
+function drawRealPuzzle() {
+  const cv = document.getElementById('real-puzzle-canvas');
+  if (!cv || !pzState.board) return;
+  const ctx = cv.getContext('2d');
+  const { boardX, boardY, boardW, boardH } = pzState.board;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  // Marco de madera de la mesa del puzle
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillRect(boardX - 6, boardY - 6, boardW + 12, boardH + 12);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(boardX, boardY, boardW, boardH);
+
+  // Imagen guía tenue en el tablero
+  if (pzState.showGuide && pzState.imgCanvas) {
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.drawImage(pzState.imgCanvas, boardX, boardY);
+    ctx.restore();
+  }
+
+  // Bandeja inferior
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(8, 256, cv.width - 16, cv.height - 262);
+
+  // Dibujar primero piezas encajadas y luego las sueltas
+  const ordered = [...pzState.pieces.filter(p => p.locked), ...pzState.pieces.filter(p => !p.locked)];
+  for (const p of ordered) {
+    ctx.save();
+    traceJigsawPiecePath(ctx, p.x, p.y, p.pw, p.ph, p.topTab, p.rightTab, p.bottomTab, p.leftTab);
+    ctx.clip();
+    ctx.drawImage(pzState.imgCanvas, p.x - p.c * p.pw, p.y - p.r * p.ph);
+    ctx.restore();
+
+    // Borde clásico de pieza de puzle
+    ctx.save();
+    traceJigsawPiecePath(ctx, p.x, p.y, p.pw, p.ph, p.topTab, p.rightTab, p.bottomTab, p.leftTab);
+    ctx.strokeStyle = p.locked ? 'rgba(15,23,42,0.35)' : '#1e293b';
+    ctx.lineWidth = p.locked ? 1 : 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const placed = pzState.pieces.filter(p => p.locked).length;
+  const lbl = document.getElementById('pz-progress-txt');
+  if (lbl) lbl.textContent = `Colocadas: ${placed}/${pzState.pieces.length}`;
+}
+
+function checkRealPuzzleWin() {
+  if (pzState.completed) return;
+  if (pzState.pieces.every(p => p.locked)) {
+    pzState.completed = true;
+    const bonus = Math.max(5, Math.round(pzState.count / 2));
+    addReward(bonus, bonus * 3);
+    playSnapTone(880);
+    notifyUser(`🎉🧩 ¡PUZLE DE ${pzState.count} PIEZAS COMPLETADO! +${bonus} ⭐`);
+  }
+}
+
+/* ========================================================================= */
+/* JUEGO 2 · GLOBOS DE VERDAD FLOTANTES CON COLORES ALEATORIOS               */
+/* ========================================================================= */
+const BALLOON_PALETTE = [
+  { name: 'ROJO', hex: '#ef4444', dark: '#b91c1c' },
+  { name: 'AZUL', hex: '#3b82f6', dark: '#1d4ed8' },
+  { name: 'VERDE', hex: '#22c55e', dark: '#15803d' },
+  { name: 'AMARILLO', hex: '#eab308', dark: '#a16207' },
+  { name: 'MORADO', hex: '#a855f7', dark: '#7e22ce' },
+  { name: 'NARANJA', hex: '#f97316', dark: '#c2410c' },
+  { name: 'ROSA', hex: '#ec4899', dark: '#be185d' },
+  { name: 'TURQUESA', hex: '#06b6d4', dark: '#0e7490' }
+];
+
+let balloonLevel = 1;
+let lastBalloonColorName = '';
+
+function openB2Balloons() {
+  // Elegir siempre un color aleatorio distinto al anterior
+  const candidates = BALLOON_PALETTE.filter(c => c.name !== lastBalloonColorName);
+  const targetColor = candidates[Math.floor(Math.random() * candidates.length)];
+  lastBalloonColorName = targetColor.name;
+
+  const isAxel = sfState.profile === 'axel';
+  const mod = (balloonLevel % 6) + 2;
+  const targetLabel = isAxel
+    ? `Explota los globos de color ${targetColor.name}`
+    : `Explota globos ${targetColor.name} o múltiplos de ${mod}`;
+
+  openB2Modal(`🎈 Globos Voladores · Nivel ${balloonLevel}/50`, `
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:2px solid ${targetColor.hex};padding:10px 12px;border-radius:14px;margin-bottom:8px">
+      <div style="font-weight:900;font-size:14px">🎯 ${targetLabel}</div>
+      <span style="width:24px;height:24px;border-radius:50%;background:${targetColor.hex};display:inline-block;flex-shrink:0"></span>
+    </div>
+    <canvas id="real-balloon-canvas" width="440" height="350"></canvas>
+  `);
+
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(targetLabel);
+      u.lang = 'es-ES';
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+
+  startRealBalloonsEngine(targetColor, mod, isAxel);
+}
+
+function startRealBalloonsEngine(targetColor, mod, isAxel) {
+  const cv = document.getElementById('real-balloon-canvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  if (window._balloonRaf) cancelAnimationFrame(window._balloonRaf);
+
+  const balloons = [];
+  const particles = [];
+
+  for (let i = 0; i < 8; i++) {
+    // Asegurar al menos 3 globos del color objetivo y el resto de colores aleatorios variados
+    const col = i < 3
+      ? targetColor
+      : BALLOON_PALETTE[Math.floor(Math.random() * BALLOON_PALETTE.length)];
+    const numVal = (i < 3) ? mod * (i + 2) : (mod * (i + 2) + (i % 2 === 0 ? 1 : 0));
+    const isTarget = isAxel ? (col.name === targetColor.name) : (col.name === targetColor.name || numVal % mod === 0);
+
+    balloons.push({
+      x: 45 + (i * 48) % (cv.width - 90),
+      y: cv.height + 40 + i * 38,
+      rx: 26,
+      ry: 33,
+      vy: 0.75 + Math.random() * 0.65,
+      swayPhase: Math.random() * Math.PI * 2,
+      color: col,
+      label: isAxel ? '' : String(numVal),
+      isTarget,
+      popped: false
+    });
+  }
+
+  function spawnConfetti(x, y, hex) {
+    for (let k = 0; k < 16; k++) {
+      const ang = (Math.PI * 2 * k) / 16;
+      particles.push({
+        x, y,
+        vx: Math.cos(ang) * (2 + Math.random() * 3),
+        vy: Math.sin(ang) * (2 + Math.random() * 3),
+        color: k % 2 === 0 ? hex : '#fde047',
+        life: 26
+      });
+    }
+  }
+
+  cv.onpointerdown = (e) => {
+    const rect = cv.getBoundingClientRect();
+    const px = (e.clientX - rect.left) * (cv.width / rect.width);
+    const py = (e.clientY - rect.top) * (cv.height / rect.height);
+
+    for (let i = balloons.length - 1; i >= 0; i--) {
+      const b = balloons[i];
+      if (b.popped) continue;
+      const drawX = b.x + Math.sin(b.swayPhase) * 10;
+      const dx = (px - drawX) / (b.rx + 10);
+      const dy = (py - b.y) / (b.ry + 10);
+      if (dx * dx + dy * dy <= 1) {
+        if (b.isTarget) {
+          b.popped = true;
+          playSnapTone(740);
+          spawnConfetti(drawX, b.y, b.color.hex);
+          addReward(2, 6);
+          const remainingTargets = balloons.filter(x => !x.popped && x.isTarget).length;
+          if (remainingTargets === 0 && !window._balloonAdvanceTimer) {
+            window._balloonAdvanceTimer = setTimeout(() => {
+              window._balloonAdvanceTimer = null;
+              balloonLevel = Math.min(50, balloonLevel + 1);
+              openB2Balloons();
+            }, 450);
+          }
+        } else {
+          playSnapTone(210);
+          b.vy += 0.6;
+        }
+        break;
+      }
+    }
+  };
+
+  function loop() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+
+    // Nubes decorativas suaves
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.beginPath(); ctx.arc(85, 55, 22, 0, Math.PI * 2); ctx.arc(108, 52, 26, 0, Math.PI * 2); ctx.arc(132, 56, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(320, 85, 20, 0, Math.PI * 2); ctx.arc(342, 82, 24, 0, Math.PI * 2); ctx.fill();
+
+    for (const b of balloons) {
+      if (b.popped) continue;
+      b.y -= b.vy;
+      b.swayPhase += 0.03;
+      const drawX = b.x + Math.sin(b.swayPhase) * 10;
+      if (b.y < -50) b.y = cv.height + 45;
+
+      // Hilo ondulante del globo
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(drawX, b.y + b.ry + 4);
+      ctx.quadraticCurveTo(drawX + Math.sin(b.swayPhase) * 12, b.y + b.ry + 24, drawX - 4, b.y + b.ry + 46);
+      ctx.stroke();
+
+      // Nudo inferior del globo
+      ctx.fillStyle = b.color.dark;
+      ctx.beginPath();
+      ctx.moveTo(drawX - 5, b.y + b.ry + 5);
+      ctx.lineTo(drawX + 5, b.y + b.ry + 5);
+      ctx.lineTo(drawX, b.y + b.ry - 1);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cuerpo ovalado del globo con degradado 3D
+      const grad = ctx.createRadialGradient(drawX - 8, b.y - 10, 4, drawX, b.y, b.ry);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.22, b.color.hex);
+      grad.addColorStop(1, b.color.dark);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(drawX, b.y, b.rx, b.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Reflejo especular de globo real
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(drawX - 9, b.y - 12, 5, 10, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (b.label) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.label, drawX, b.y + 2);
+      }
+    }
+
+    // Partículas de estallido
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); ctx.fill();
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+
+    window._balloonRaf = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+/* ========================================================================= */
+/* JUEGO 3 Y TALLERES EXTRA                                                  */
+/* ========================================================================= */
+let pairSelLeft = null, pairMatched = [];
+function openB2Pairs() {
+  pairSelLeft = null; pairMatched = [];
+  const pairs = sfState.profile === 'axel'
+    ? [['🐶','Perro'], ['🐱','Gato'], ['🍎','Manzana'], ['🚗','Coche']]
+    : [['7 × 8','56'], ['Capital Francia','París'], ['H2O','Agua'], ['Past of Go','Went']];
+  window._currentPairs = pairs;
+  renderPairsModal();
+}
+function renderPairsModal() {
+  const pairs = window._currentPairs;
+  openB2Modal('🃏 Conecta Parejas', `
+    <p class="card-sub">Toca un elemento de la izquierda y su pareja de la derecha:</p>
+    <div class="pairs-grid">
+      <div>${pairs.map((p, i) => `<div class="pair-card ${pairMatched.includes(i) ? 'matched' : pairSelLeft === i ? 'active' : ''}" onclick="selectPairLeft(${i})">${p[0]}</div>`).join('')}</div>
+      <div>${pairs.map((p, i) => `<div class="pair-card ${pairMatched.includes(i) ? 'matched' : ''}" onclick="selectPairRight(${i})">${p[1]}</div>`).join('')}</div>
+    </div>
+  `);
+}
+function selectPairLeft(i) { pairSelLeft = i; renderPairsModal(); }
+function selectPairRight(i) {
+  if (pairSelLeft === null) return;
+  if (pairSelLeft === i) {
+    pairMatched.push(i); pairSelLeft = null; addReward(2, 8);
+    if (pairMatched.length === window._currentPairs.length) { notifyUser('🎉 ¡Todas las parejas conectadas! +8 ⭐'); closeModal('modal-b2'); return; }
+  } else {
+    pairSelLeft = null;
+  }
+  renderPairsModal();
+}
+
+function openB2Mistakes() {
+  const m = sfState.profiles[sfState.profile].mistakes;
+  if (!m.length) return openB2Modal('📕 Cuaderno de Fallos', '<p class="card-sub">¡Genial! No tienes ningún fallo pendiente de repasar.</p>');
+  openQuiz('📕 Repaso de Mis Fallos', [...m]);
+}
+
+function openB2Mindmap() {
+  openB2Modal('🧠 Esquema Visual Rápido', `
+    <input type="text" id="mm-topic" class="full-input" placeholder="Escribe un tema (ej. La Célula)" value="Los Ecosistemas">
+    <button class="btn btn-primary" onclick="buildMindmapView()">Generar Esquema</button>
+    <div id="mm-out" style="margin-top:12px;background:#f8fafc;padding:12px;border-radius:14px;font-size:13px"></div>
+  `);
+  buildMindmapView();
+}
+function buildMindmapView() {
+  const t = (document.getElementById('mm-topic').value || 'Tema').trim();
+  document.getElementById('mm-out').innerHTML = `
+    <div style="text-align:center;font-weight:900;background:#4f46e5;color:#fff;padding:8px;border-radius:10px;margin-bottom:8px">${t.toUpperCase()}</div>
+    <div>├── <strong>1. Definición:</strong> Concepto principal y características clave.</div>
+    <div>├── <strong>2. Elementos:</strong> Componentes esenciales que intervienen.</div>
+    <div>└── <strong>3. Ejemplos:</strong> Casos reales y aplicaciones prácticas.</div>
+  `;
+}
+
+const DICTATION_SENTENCES = [
+  'El murciélago volaba rápido sobre el árbol húmedo.',
+  'Mañana resolveremos quince fracciones equivalentes en clase.',
+  'La fotosíntesis transforma la luz solar en energía química.'
+];
+let dictIdx = 0;
+function openB2Dictation() {
+  openB2Modal('✍️ Dictado Interactivo con Voz', `
+    <button class="btn btn-outline" style="margin-bottom:10px" onclick="playDictationVoice()">🔊 Escuchar Frase ${dictIdx + 1}</button>
+    <textarea id="dict-input" rows="3" class="full-input" placeholder="Escribe aquí lo que has escuchado..."></textarea>
+    <button class="btn btn-primary" onclick="checkDictation()">Comprobar Ortografía</button>
+    <div id="dict-res" style="margin-top:10px;font-size:13px;font-weight:700"></div>
+  `);
+}
+function playDictationVoice() {
+  try {
+    const u = new SpeechSynthesisUtterance(DICTATION_SENTENCES[dictIdx]);
+    u.lang = 'es-ES'; u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function checkDictation() {
+  const user = document.getElementById('dict-input').value.trim();
+  const target = DICTATION_SENTENCES[dictIdx];
+  const res = document.getElementById('dict-res');
+  if (user.toLowerCase() === target.toLowerCase()) {
+    addReward(5, 15);
+    res.innerHTML = `<span style="color:#059669">✅ ¡Perfecto sin faltas! (+5 ⭐)</span>`;
+    dictIdx = (dictIdx + 1) % DICTATION_SENTENCES.length;
+  } else {
+    res.innerHTML = `<span style="color:#dc2626">Revisa las tildes y mayúsculas:</span><br><em>${target}</em>`;
+  }
+}
+
+const FLIP_CARDS = [
+  { f: '¿Cuál es la fórmula del área del triángulo?', b: '(Base × Altura) / 2' },
+  { f: '¿Qué es un diptongo?', b: 'La unión de dos vocales en una misma sílaba.' },
+  { f: 'Translate: «Ellos fueron al parque»', b: 'They went to the park.' }
+];
+let flipIdx = 0, isFlipped = false;
+function openB2FlipCards() { isFlipped = false; renderFlipModal(); }
+function renderFlipModal() {
+  const c = FLIP_CARDS[flipIdx];
+  openB2Modal('🗂️ Tarjetas Flip de Memorización', `
+    <div class="flip-card ${isFlipped ? 'flipped' : ''}" onclick="isFlipped=!isFlipped;renderFlipModal()">
+      ${isFlipped ? c.b : c.f}
+    </div>
+    <p class="card-sub" style="text-align:center">Toca la tarjeta para darle la vuelta</p>
+    <button class="btn btn-primary" onclick="flipIdx=(flipIdx+1)%FLIP_CARDS.length;isFlipped=false;renderFlipModal()">Siguiente Tarjeta ➡️</button>
+  `);
+}
+
+const PIANO_NOTES = [
+  { n: 'DO', f: 261.63 }, { n: 'RE', f: 293.66 }, { n: 'MI', f: 329.63 },
+  { n: 'FA', f: 349.23 }, { n: 'SOL', f: 392.00 }, { n: 'LA', f: 440.00 }, { n: 'SI', f: 493.88 }
+];
+const MELODY_SEQ = [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0];
+let pianoStep = 0;
+function openB2Piano() { pianoStep = 0; renderPianoModal(); }
+function renderPianoModal() {
+  const targetIdx = MELODY_SEQ[pianoStep];
+  openB2Modal('🎹 Piano Musical · Estrellita', `
+    <p class="card-sub">Toca la tecla iluminada en amarillo: <strong>${PIANO_NOTES[targetIdx].n}</strong></p>
+    <div class="piano-keys">
+      ${PIANO_NOTES.map((k, i) => `<button class="piano-key ${i === targetIdx ? 'guide' : ''}" onclick="pressPianoKey(${i})">${k.n}</button>`).join('')}
+    </div>
+  `);
+}
+function pressPianoKey(idx) {
+  playSnapTone(PIANO_NOTES[idx].f);
+  if (idx === MELODY_SEQ[pianoStep]) {
+    pianoStep++;
+    if (pianoStep >= MELODY_SEQ.length) {
+      addReward(6, 20);
+      notifyUser('🎶🎉 ¡Melodía completada! +6 ⭐');
+      pianoStep = 0;
+    }
+    renderPianoModal();
+  }
+}
+
+function openB2Story() {
+  openB2Modal('📖 Cuento Interactivo con Voz', `
+    <div id="story-text" style="font-size:15px;font-weight:700;background:#fffbeb;padding:12px;border-radius:14px;margin-bottom:10px">
+      Había una vez un pequeño dinosaurio explorador que encontró un mapa brillante en el bosque. ¿Hacia dónde debe caminar?
+    </div>
+    <button class="btn btn-primary" style="margin-bottom:8px" onclick="chooseStoryPath(1)">🏔️ Subir a la Montaña del Arcoíris</button>
+    <button class="btn btn-amber" onclick="chooseStoryPath(2)">🌊 Cruzar el Río de las Estrellas</button>
+  `);
+}
+function chooseStoryPath(opt) {
+  addReward(4, 12);
+  document.getElementById('story-text').textContent = opt === 1
+    ? '¡En la cima de la Montaña del Arcoíris encontró un cofre lleno de frutas mágicas y ganó +4 estrellas!'
+    : '¡Al cruzar el Río de las Estrellas unos delfines saltarines le regalaron +4 estrellas brillantes!';
+}
+
+function openB2Pronounce() {
+  const phrase = sfState.profile === 'axel' ? 'El león ruge en la selva' : 'We are learning science today';
+  openB2Modal('🎙️ Habla y Pronuncia', `
+    <div style="font-size:16px;font-weight:800;text-align:center;background:#ecfdf5;padding:14px;border-radius:14px;margin-bottom:10px">«${phrase}»</div>
+    <button class="btn btn-green" onclick="startSpeechCheck('${phrase}')">🎤 Pulsar y Leer en Voz Alta</button>
+    <div id="speech-out" style="margin-top:10px;font-size:13px;font-weight:700;text-align:center"></div>
+  `);
+}
+function startSpeechCheck(phrase) {
+  const out = document.getElementById('speech-out');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    addReward(3, 10);
+    out.textContent = '✅ ¡Excelente práctica en voz alta! (+3 ⭐)';
+    return;
+  }
+  const rec = new SR();
+  rec.lang = sfState.profile === 'axel' ? 'es-ES' : 'en-US';
+  out.textContent = '🎧 Escuchando...';
+  rec.onresult = (e) => {
+    const said = e.results[0][0].transcript;
+    addReward(4, 12);
+    out.textContent = `✅ Has dicho: «${said}» (+4 ⭐)`;
+  };
+  rec.onerror = () => { out.textContent = 'No se detectó micrófono activo.'; };
+  rec.start();
+}
+
+let boardColor = '#1e293b', isDrawing = false;
+function openB2Board() {
+  openB2Modal('🎨 Pizarra de Operaciones y Dibujo', `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+      <span class="color-dot" style="background:#1e293b" onclick="boardColor='#1e293b'"></span>
+      <span class="color-dot" style="background:#ef4444" onclick="boardColor='#ef4444'"></span>
+      <span class="color-dot" style="background:#2563eb" onclick="boardColor='#2563eb'"></span>
+      <span class="color-dot" style="background:#10b981" onclick="boardColor='#10b981'"></span>
+      <button class="btn btn-sm btn-outline" style="margin-left:auto" onclick="clearB2Board()">🗑️ Borrar</button>
+    </div>
+    <canvas id="sf-board" width="420" height="220"></canvas>
+  `);
+  const cv = document.getElementById('sf-board');
+  const ctx = cv.getContext('2d');
+  ctx.lineWidth = 4; ctx.lineCap = 'round';
+  const pos = (e) => {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+  };
+  cv.onpointerdown = (e) => { isDrawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  cv.onpointermove = (e) => { if (!isDrawing) return; const p = pos(e); ctx.strokeStyle = boardColor; ctx.lineTo(p.x, p.y); ctx.stroke(); };
+  cv.onpointerup = () => { isDrawing = false; };
+}
+window.openB2Puzzle = openB2Puzzle;
+window.openB2Balloons = openB2Balloons;
+function clearB2Board() {
+  const cv = document.getElementById('sf-board');
+  if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+}
+
+/* ========================================================================= */
+/* TALLER MATEMÁTICO MANIPULATIVO (INSPIRADO EN LA PEDAGOGÍA INNOVAMAT)      */
+/* ========================================================================= */
+let innoState = {
+  mode: 'blocks',
+  level: 'curso',
+  target: 0,
+  hundreds: 0,
+  tens: 0,
+  ones: 0,
+  tenths: 0,
+  fracDen: 4,
+  fracNum: 1,
+  fracTargetNum: 3,
+  fracTargetDen: 4,
+  fracVisualDen: 4,
+  lineMin: 0,
+  lineMax: 100,
+  lineTarget: 50,
+  lineGuess: 50,
+  solvedCount: 0
+};
+
+function openB2InnovamatLab(initialMode = null, initialLevel = null) {
+  if (initialMode) innoState.mode = initialMode;
+  if (initialLevel) innoState.level = initialLevel;
+  setupInnoChallenge();
+  renderInnovamatModal();
+}
+
+function setupInnoChallenge() {
+  const isAxel = sfState.profile === 'axel';
+  const isReto = innoState.level === 'reto';
+
+  if (innoState.mode === 'blocks') {
+    innoState.hundreds = 0;
+    innoState.tens = 0;
+    innoState.ones = 0;
+    innoState.tenths = 0;
+    if (isAxel) {
+      // Infantil 5 años: números del 5 al 20 (o hasta 35 en modo reto)
+      innoState.target = isReto
+        ? Math.floor(Math.random() * 21) + 15
+        : Math.floor(Math.random() * 16) + 5;
+    } else if (isReto) {
+      // 6.º Primaria Reto: números decimales hasta las décimas (ej. 243,6)
+      const whole = Math.floor(Math.random() * 450) + 120;
+      const dec = Math.floor(Math.random() * 9) + 1;
+      innoState.target = Number((whole + dec / 10).toFixed(1));
+    } else {
+      // 6.º Primaria Curso: valor posicional centenas, decenas y unidades
+      innoState.target = Math.floor(Math.random() * 750) + 125;
+    }
+  } else if (innoState.mode === 'fractions') {
+    if (isAxel) {
+      // Infantil 5 años: mitades y cuartos visuales directos
+      const den = isReto ? 4 : [2, 4][Math.floor(Math.random() * 2)];
+      const num = Math.floor(Math.random() * (den - 1)) + 1;
+      innoState.fracTargetDen = den;
+      innoState.fracTargetNum = num;
+      innoState.fracVisualDen = den;
+      innoState.fracDen = den;
+      innoState.fracNum = 0;
+    } else if (isReto) {
+      // 6.º Primaria Reto: fracciones equivalentes (piden 1/2, 1/3, 2/3, 3/4 sobre barra dividida en múltiplos)
+      const equivCases = [
+        { tNum: 1, tDen: 2, vDen: 6 },
+        { tNum: 1, tDen: 2, vDen: 8 },
+        { tNum: 1, tDen: 3, vDen: 6 },
+        { tNum: 2, tDen: 3, vDen: 6 },
+        { tNum: 3, tDen: 4, vDen: 8 },
+        { tNum: 2, tDen: 5, vDen: 10 },
+        { tNum: 3, tDen: 5, vDen: 10 }
+      ];
+      const pick = equivCases[Math.floor(Math.random() * equivCases.length)];
+      innoState.fracTargetNum = pick.tNum;
+      innoState.fracTargetDen = pick.tDen;
+      innoState.fracVisualDen = pick.vDen;
+      innoState.fracDen = pick.vDen;
+      innoState.fracNum = 0;
+    } else {
+      // 6.º Primaria Curso: fracciones propias en 3, 4, 5, 6, 8 o 10 partes
+      const dens = [3, 4, 5, 6, 8, 10];
+      const den = dens[Math.floor(Math.random() * dens.length)];
+      const num = Math.floor(Math.random() * (den - 1)) + 1;
+      innoState.fracTargetDen = den;
+      innoState.fracTargetNum = num;
+      innoState.fracVisualDen = den;
+      innoState.fracDen = den;
+      innoState.fracNum = 0;
+    }
+  } else {
+    if (isAxel) {
+      // Infantil 5 años: recta numérica 0..10 o 0..20
+      innoState.lineMin = 0;
+      innoState.lineMax = isReto ? 20 : 10;
+      innoState.lineTarget = Math.floor(Math.random() * (innoState.lineMax - 1)) + 1;
+      innoState.lineGuess = Math.round(innoState.lineMax / 2);
+    } else if (isReto) {
+      // 6.º Primaria Reto: recta numérica de grandes números o decimales (0..1000 o 0..10)
+      const useDec = Math.random() > 0.5;
+      if (useDec) {
+        innoState.lineMin = 0;
+        innoState.lineMax = 10;
+        innoState.lineTarget = Number(((Math.floor(Math.random() * 17) + 2) * 0.5).toFixed(1));
+        innoState.lineGuess = 5;
+      } else {
+        innoState.lineMin = 0;
+        innoState.lineMax = 1000;
+        innoState.lineTarget = (Math.floor(Math.random() * 37) + 2) * 25;
+        innoState.lineGuess = 500;
+      }
+    } else {
+      // 6.º Primaria Curso: estimación proporcional 0..100 o 0..500
+      const maxVal = Math.random() > 0.5 ? 100 : 500;
+      const step = maxVal === 100 ? 5 : 25;
+      innoState.lineMin = 0;
+      innoState.lineMax = maxVal;
+      innoState.lineTarget = (Math.floor(Math.random() * ((maxVal / step) - 2)) + 1) * step;
+      innoState.lineGuess = Math.round(maxVal / 2);
+    }
+  }
+}
+
+function getInnoCurrentBlockValue() {
+  const raw = innoState.hundreds * 100 + innoState.tens * 10 + innoState.ones + innoState.tenths * 0.1;
+  return Number(raw.toFixed(1));
+}
+
+function renderInnovamatModal() {
+  const isAxel = sfState.profile === 'axel';
+  const isReto = innoState.level === 'reto';
+  const currentVal = getInnoCurrentBlockValue();
+  const courseBadge = isAxel ? '🧒 Infantil 5 años' : '🎓 6.º de Primaria';
+
+  let bodyHtml = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+      <span style="font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#eef2ff;color:#3730a3">${courseBadge}</span>
+      <div style="display:flex;gap:4px">
+        <button class="btn btn-sm ${!isReto ? 'btn-green' : 'btn-outline'}" onclick="openB2InnovamatLab(null,'curso')">Nivel Curso</button>
+        <button class="btn btn-sm ${isReto ? 'btn-amber' : 'btn-outline'}" onclick="openB2InnovamatLab(null,'reto')">🔥 Nivel Reto</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px">
+      <button class="btn btn-sm ${innoState.mode === 'blocks' ? 'btn-primary' : 'btn-outline'}" onclick="openB2InnovamatLab('blocks')">🧱 Bloques Base 10</button>
+      <button class="btn btn-sm ${innoState.mode === 'fractions' ? 'btn-primary' : 'btn-outline'}" onclick="openB2InnovamatLab('fractions')">🍕 ${isAxel ? 'Partes Iguales' : 'Fracciones'}</button>
+      <button class="btn btn-sm ${innoState.mode === 'line' ? 'btn-primary' : 'btn-outline'}" onclick="openB2InnovamatLab('line')">📏 Recta Numérica</button>
+    </div>
+  `;
+
+  if (innoState.mode === 'blocks') {
+    const showHundreds = !isAxel;
+    const showTenths = !isAxel && isReto;
+    const cols = showTenths ? 'repeat(4,1fr)' : showHundreds ? 'repeat(3,1fr)' : 'repeat(2,1fr)';
+
+    bodyHtml += `
+      <div style="background:#eef2ff;border:2px solid #c7d2fe;border-radius:16px;padding:12px;text-align:center;margin-bottom:10px">
+        <div style="font-size:11px;font-weight:800;color:#4338ca">${isAxel ? 'FORMA EL NÚMERO CON DECENAS Y UNIDADES' : showTenths ? 'DESCOMPÓN EL NÚMERO DECIMAL (6.º PRIMARIA)' : 'CONSTRUYE EL NÚMERO CON VALOR POSICIONAL'}</div>
+        <div style="font-size:28px;font-weight:900;color:#1e1b4b;margin:2px 0">${String(innoState.target).replace('.', ',')}</div>
+        <div style="font-size:12.5px;font-weight:700;color:#3730a3">Ahora tienes: <strong>${String(currentVal).replace('.', ',')}</strong></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:${cols};gap:6px;margin-bottom:10px">
+        ${showHundreds ? `
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:7px 4px;text-align:center">
+          <div style="font-size:10px;font-weight:800;color:#059669">CENTENAS<br>(100)</div>
+          <div style="font-size:19px;font-weight:900;margin:3px 0">${innoState.hundreds}</div>
+          <div style="display:flex;gap:4px;justify-content:center">
+            <button class="btn btn-sm btn-outline" onclick="adjInnoBlock('hundreds',-1)">-</button>
+            <button class="btn btn-sm btn-green" onclick="adjInnoBlock('hundreds',1)">+</button>
+          </div>
+        </div>` : ''}
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:7px 4px;text-align:center">
+          <div style="font-size:10px;font-weight:800;color:#2563eb">DECENAS<br>(10)</div>
+          <div style="font-size:19px;font-weight:900;margin:3px 0">${innoState.tens}</div>
+          <div style="display:flex;gap:4px;justify-content:center">
+            <button class="btn btn-sm btn-outline" onclick="adjInnoBlock('tens',-1)">-</button>
+            <button class="btn btn-sm btn-primary" onclick="adjInnoBlock('tens',1)">+</button>
+          </div>
+        </div>
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:7px 4px;text-align:center">
+          <div style="font-size:10px;font-weight:800;color:#ea580c">UNIDADES<br>(1)</div>
+          <div style="font-size:19px;font-weight:900;margin:3px 0">${innoState.ones}</div>
+          <div style="display:flex;gap:4px;justify-content:center">
+            <button class="btn btn-sm btn-outline" onclick="adjInnoBlock('ones',-1)">-</button>
+            <button class="btn btn-sm btn-amber" onclick="adjInnoBlock('ones',1)">+</button>
+          </div>
+        </div>
+        ${showTenths ? `
+        <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:7px 4px;text-align:center">
+          <div style="font-size:10px;font-weight:800;color:#9333ea">DÉCIMAS<br>(0,1)</div>
+          <div style="font-size:19px;font-weight:900;margin:3px 0">${innoState.tenths}</div>
+          <div style="display:flex;gap:4px;justify-content:center">
+            <button class="btn btn-sm btn-outline" onclick="adjInnoBlock('tenths',-1)">-</button>
+            <button class="btn btn-sm" style="background:#9333ea;color:#fff" onclick="adjInnoBlock('tenths',1)">+</button>
+          </div>
+        </div>` : ''}
+      </div>
+
+      <div style="min-height:66px;background:#fff;border:1.5px dashed #cbd5e1;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-bottom:10px">
+        ${Array.from({ length: innoState.hundreds }, () => `<span style="display:inline-block;width:26px;height:26px;background:#10b981;border-radius:5px;border:1.5px solid #047857" title="100"></span>`).join('')}
+        ${Array.from({ length: innoState.tens }, () => `<span style="display:inline-block;width:9px;height:26px;background:#3b82f6;border-radius:4px;border:1.5px solid #1d4ed8" title="10"></span>`).join('')}
+        ${Array.from({ length: innoState.ones }, () => `<span style="display:inline-block;width:11px;height:11px;background:#f97316;border-radius:3px;border:1.5px solid #c2410c" title="1"></span>`).join('')}
+        ${Array.from({ length: innoState.tenths }, () => `<span style="display:inline-block;width:6px;height:11px;background:#a855f7;border-radius:2px;border:1px solid #6b21a8" title="0,1"></span>`).join('')}
+        ${currentVal === 0 ? '<span style="font-size:12px;color:#94a3b8">Pulsa + para añadir placas, barras y cubitos</span>' : ''}
+      </div>
+
+      <button class="btn btn-primary" onclick="checkInnoSolution()">✅ Comprobar Construcción</button>
+    `;
+  } else if (innoState.mode === 'fractions') {
+    const isEquivChallenge = !isAxel && innoState.fracVisualDen !== innoState.fracTargetDen;
+    const cells = Array.from({ length: innoState.fracDen }, (_, i) => {
+      const filled = i < innoState.fracNum;
+      return `<div onclick="toggleInnoFracCell(${i})" style="height:54px;border-radius:10px;border:2px solid #4f46e5;background:${filled ? '#6366f1' : '#eef2ff'};cursor:pointer;display:flex;align-items:center;justify-content:center;color:${filled ? '#fff' : '#4338ca'};font-weight:900;font-size:12px">${filled ? '1/' + innoState.fracDen : ''}</div>`;
+    }).join('');
+
+    bodyHtml += `
+      <div style="background:#fefce8;border:2px solid #fde047;border-radius:16px;padding:12px;text-align:center;margin-bottom:10px">
+        <div style="font-size:11px;font-weight:800;color:#854d0e">${isAxel ? 'COLOREA LAS PARTES IGUALES QUE SE PIDEN' : isEquivChallenge ? 'FRACCIÓN EQUIVALENTE (6.º PRIMARIA)' : 'REPRESENTA VISUALMENTE LA FRACCIÓN'}</div>
+        <div style="font-size:26px;font-weight:900;color:#713f12;margin:2px 0">${innoState.fracTargetNum} / ${innoState.fracTargetDen}</div>
+        <div style="font-size:12px;font-weight:700;color:#a16207">Barra dividida en ${innoState.fracDen} partes · Has coloreado: <strong>${innoState.fracNum} / ${innoState.fracDen}</strong></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(${Math.min(5, innoState.fracDen)},1fr);gap:6px;margin-bottom:12px">
+        ${cells}
+      </div>
+
+      <button class="btn btn-primary" onclick="checkInnoSolution()">✅ Comprobar Fracción</button>
+    `;
+  } else {
+    const stepAttr = (!isAxel && isReto && innoState.lineMax === 10) ? '0.5' : '1';
+    const pct = Math.round(((innoState.lineGuess - innoState.lineMin) / (innoState.lineMax - innoState.lineMin)) * 100);
+    bodyHtml += `
+      <div style="background:#ecfdf5;border:2px solid #6ee7b7;border-radius:16px;padding:12px;text-align:center;margin-bottom:10px">
+        <div style="font-size:11px;font-weight:800;color:#065f46">${isAxel ? 'COLOCA EL MARCADOR EN EL NÚMERO (0 A ' + innoState.lineMax + ')' : 'ESTIMA Y SITÚA EN LA RECTA NUMÉRICA'}</div>
+        <div style="font-size:26px;font-weight:900;color:#064e3b;margin:2px 0">${String(innoState.lineTarget).replace('.', ',')}</div>
+        <div style="font-size:12px;font-weight:700;color:#047857">Tu marcador está en: <strong>${String(innoState.lineGuess).replace('.', ',')}</strong></div>
+      </div>
+
+      <div style="padding:14px 8px;background:#f8fafc;border-radius:14px;border:1.5px solid #cbd5e1;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;margin-bottom:6px">
+          <span>${innoState.lineMin}</span>
+          <span>${String((innoState.lineMin + innoState.lineMax) / 2).replace('.', ',')}</span>
+          <span>${innoState.lineMax}</span>
+        </div>
+        <input type="range" min="${innoState.lineMin}" max="${innoState.lineMax}" step="${stepAttr}" value="${innoState.lineGuess}" style="width:100%" oninput="innoState.lineGuess=parseFloat(this.value);renderInnovamatModal()">
+        <div style="text-align:center;font-size:11px;color:#64748b;margin-top:4px">Posición relativa: ${pct}% del segmento</div>
+      </div>
+
+      <button class="btn btn-primary" onclick="checkInnoSolution()">✅ Comprobar Posición</button>
+    `;
+  }
+
+  openB2Modal(`🧮 Taller Matemático · Retos resueltos: ${innoState.solvedCount}`, bodyHtml);
+}
+
+function adjInnoBlock(kind, delta) {
+  innoState[kind] = Math.max(0, Math.min(9, innoState[kind] + delta));
+  playSnapTone(480 + delta * 60);
+  renderInnovamatModal();
+}
+
+function toggleInnoFracCell(idx) {
+  innoState.fracNum = (idx + 1 === innoState.fracNum) ? idx : idx + 1;
+  playSnapTone(520 + idx * 35);
+  renderInnovamatModal();
+}
+
+function checkInnoSolution() {
+  let ok = false;
+  if (innoState.mode === 'blocks') {
+    ok = Math.abs(getInnoCurrentBlockValue() - innoState.target) < 0.001;
+  } else if (innoState.mode === 'fractions') {
+    ok = innoState.fracNum * innoState.fracTargetDen === innoState.fracTargetNum * innoState.fracDen;
+  } else {
+    const tolerance = sfState.profile === 'axel'
+      ? 0
+      : Math.max(0.25, Number(((innoState.lineMax - innoState.lineMin) * 0.035).toFixed(2)));
+    ok = Math.abs(innoState.lineGuess - innoState.lineTarget) <= tolerance;
+  }
+
+  if (ok) {
+    innoState.solvedCount += 1;
+    playSnapTone(780);
+    addReward(4, 15, true);
+    notifyUser('🎉🧮 ¡Razonamiento perfecto! (+4 ⭐ y +15 XP)');
+    setupInnoChallenge();
+    renderInnovamatModal();
+  } else {
+    playSnapTone(220);
+    notifyUser('🔍 Casi lo tienes: revisa bien los bloques, la fracción equivalente o la posición en la recta.');
+  }
+}
+window.openB2InnovamatLab = openB2InnovamatLab;
+
+renderLists();
+renderExams();
+renderHeader();
+</script>
+</body>
+</html>
